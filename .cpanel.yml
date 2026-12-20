@@ -1,0 +1,19 @@
+---
+# cPanel deployment for deepinsights.studio
+#
+# The repository lives outside the webroot, at
+# /home/deepinsights/repositories/deepinsights-studio. This file is what
+# the Deploy button runs: it copies the built site into public_html and
+# then removes the two things that must not be served.
+#
+# "cp -R ." rather than "cp -R *": the shell glob skips dotfiles, and
+# .htaccess carries every redirect, header and cache rule on this site.
+#
+# Note: files are added and overwritten, never removed. A page deleted
+# from the repository stays on the server until it is deleted by hand.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/deepinsights/public_html
+    - /bin/cp -R . $DEPLOYPATH
+    - /bin/rm -rf /home/deepinsights/public_html/.git
+    - /bin/rm -f /home/deepinsights/public_html/.cpanel.yml

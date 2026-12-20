@@ -262,6 +262,8 @@ export function contactPageNode(pageUrl: string): Node {
 export function caseStudyNodes(
   study: {
     slug: string; client: string; clientUrl: string; year: string; cover: string;
+    /** What the client does, per language. Falls back to the Medlinko wording. */
+    clientDescription?: Record<Lang, string>;
     en: { meta: { title: string; description: string } };
     tr: { meta: { title: string; description: string } };
   },
@@ -277,9 +279,10 @@ export function caseStudyNodes(
       name: study.client,
       url: study.clientUrl,
       description:
-        lang === 'tr'
+        study.clientDescription?.[lang] ??
+        (lang === 'tr'
           ? 'Birleşik Krallık’taki hastaları Türkiye’deki tedaviyle buluşturan sağlık turizmi markası.'
-          : 'Health tourism brand connecting UK patients with treatment in Türkiye.',
+          : 'Health tourism brand connecting UK patients with treatment in Türkiye.'),
     },
     {
       '@type': 'Article',

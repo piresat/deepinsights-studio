@@ -1,0 +1,562 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import '../styles/case.css';
+import '../styles/case-esteworld.css';
+import { SITE_URL, TEAM, type Lang } from '../consts';
+import { useT } from '../i18n/ui';
+import { content } from '../i18n/pages';
+import { path, casePath, caseAlternates } from '../i18n/routes';
+import {
+  esteworld, esteCopy, REDIRECTS, TREATMENTS, INFOGRAPHICS, PALETTE,
+} from '../i18n/cases-esteworld';
+import { medlinko } from '../i18n/cases';
+import { caseStudyNodes } from '../lib/schema';
+
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const c = esteCopy(lang);
+const study = esteworld;
+const pathname = casePath(study.slug, lang);
+const pageUrl = `${SITE_URL}${pathname}`;
+const about = content[lang].about;
+const img = (f: string) => `/cases/esteworld-usa/${f}`;
+
+const crumbs = [
+  { name: t('nav.home'), url: path('home', lang) },
+  { name: t('nav.cases'), url: path('cases', lang) },
+  { name: c.crumb, url: pathname },
+];
+
+const schemaStudy = {
+  ...study,
+  clientDescription: {
+    en: 'The U.S. patient office of Esteworld Health Group, an Istanbul aesthetic and health group operating since 1994.',
+    tr: '1994’ten beri İstanbul’da çalışan Esteworld Health Group’un ABD hasta ofisi.',
+  },
+};
+
+/* The next-case card points at the only other study we have. */
+const nextUrl = casePath(medlinko.slug, lang);
+---
+<Base
+  lang={lang}
+  title={c.meta.title}
+  description={c.meta.description}
+  pathname={pathname}
+  alternates={caseAlternates(study.slug)}
+  active="cases"
+  ogType="article"
+  ogImage={`/cases/${study.slug}/og${lang === 'tr' ? '-tr' : ''}.png`}
+  crumbs={crumbs}
+  schema={{ pageType: 'ItemPage', primaryImage: study.cover, extra: caseStudyNodes(schemaStudy, lang, pageUrl) }}
+>
+  <div class="case case-este">
+    <Breadcrumb lang={lang} crumbs={crumbs} plain />
+
+    <!-- ===================== HERO ===================== -->
+    <section class="!pb-12 !pt-10 md:!pb-14">
+      <div class="case-wrap grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
+        <div>
+          <span class="eyebrow-case">{c.eyebrow}</span>
+          <h1 class="mt-5 text-[clamp(36px,5.6vw,64px)]">
+            {c.h1Lead} <span style="color:var(--p-accent)">{c.h1Accent}</span>
+          </h1>
+          <p class="lead-case mt-6">{c.lead}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a class="b b-solid" href={study.clientUrl} target="_blank" rel="noopener noreferrer">
+              {c.ctaVisit}<Icon name="arrow" size={17} />
+            </a>
+            <a class="b b-line" href="#scope">{c.ctaScope}</a>
+          </div>
+        </div>
+        <div class="grid grid-cols-[minmax(0,5fr)_minmax(0,2fr)] items-end gap-4">
+          <div class="frame">
+            <img src={img('site-home.webp')} alt={c.heroAlt}
+                 width="1600" height="1000" fetchpriority="high" decoding="async" />
+          </div>
+          <div class="phone">
+            <img src={img('site-home-mobile.webp')} alt={c.heroMobileAlt}
+                 width="780" height="1688" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STATS STRIP ===================== -->
+    <section class="!py-0">
+      <div class="case-wrap">
+        <dl class="grid gap-x-8 gap-y-6 border-y py-8 sm:grid-cols-2 lg:grid-cols-4"
+            style="border-color:var(--p-line)">
+          {c.facts.map((f) => (
+            <div>
+              <dt class="text-[11px] font-semibold uppercase tracking-[.14em]" style="color:var(--p-muted)">{f.label}</dt>
+              <dd class="mt-1.5 text-[17px] font-medium">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== THE BRIEF ===================== -->
+    <section>
+      <div class="case-wrap grid gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
+        <div>
+          <span class="eyebrow-case">{c.briefEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.8vw,44px)]">{c.briefTitle}</h2>
+          {c.briefBody.map((p) => <p class="lead-case mt-5">{p}</p>)}
+        </div>
+        <ol class="grid gap-3 self-center">
+          {c.goals.map((g, i) => (
+            <li class="card flex items-start gap-4 p-5">
+              <span class="mt-0.5 text-sm font-semibold tabular-nums" style="color:var(--p-accent)">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="text-[15px] leading-relaxed">{g}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== SCOPE ===================== -->
+    <section id="scope" style="background:var(--p-surface)">
+      <div class="case-wrap">
+        <div class="max-w-2xl">
+          <span class="eyebrow-case">{c.scopeEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.8vw,44px)]">{c.scopeTitle}</h2>
+          <p class="lead-case mt-5">{c.scopeLead}</p>
+        </div>
+        <ol class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {c.scope.map((s) => (
+            <li class="card p-7">
+              <span class="text-sm font-semibold tabular-nums" style="color:var(--p-accent)">{s.n}</span>
+              <h3 class="mt-3 text-lg">{s.title}</h3>
+              <p class="mt-3 text-[15px] leading-relaxed" style="color:var(--p-muted)">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="mt-12 grid items-end gap-5 md:grid-cols-[minmax(0,5fr)_minmax(0,2fr)]">
+          <div class="frame">
+            <img src={img('site-treatment.webp')} alt={c.scopeAlt}
+                 width="1600" height="1000" loading="lazy" decoding="async" />
+          </div>
+          <div class="phone">
+            <img src={img('site-treatment-mobile.webp')} alt={c.scopeMobileAlt}
+                 width="780" height="1688" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BUILT FOR U.S. PATIENTS ===================== -->
+    <section class="on-dark swirl-host">
+      <img class="swirl" src={img('swirl-white.webp')} alt="" aria-hidden="true"
+           width="900" height="900" loading="lazy" decoding="async" />
+      <div class="case-wrap grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+        <div class="self-center">
+          <span class="eyebrow-case">{c.usEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.8vw,44px)]">{c.usTitle}</h2>
+          <p class="lead-case mt-5">{c.usBody}</p>
+          <ul class="mt-8 grid gap-3">
+            {c.usPoints.map((p) => (
+              <li class="flex items-start gap-3 text-[15px]">
+                <Icon name="check" size={17} class="mt-0.5 shrink-0" />
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="frame self-center">
+          <img src={img('site-journey.webp')} alt={c.usAlt}
+               width="1600" height="981" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONVERSION ===================== -->
+    <section>
+      <div class="case-wrap">
+        <div class="max-w-2xl">
+          <span class="eyebrow-case">{c.convEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.8vw,44px)]">{c.convTitle}</h2>
+          <p class="lead-case mt-5">{c.convBody}</p>
+        </div>
+
+        <div class="mt-12 grid items-start gap-6 lg:grid-cols-3">
+          <!-- (a) treatment-aware form -->
+          <div>
+            <div class="mock">
+              <div class="mock-head">
+                <p class="mock-eyebrow">{c.formEyebrow}</p>
+                <p class="mock-title">{c.formTitle}</p>
+              </div>
+              <div class="mock-advisor">
+                <img src={img('advisor.webp')} alt={c.advisorAlt} width="240" height="240" loading="lazy" decoding="async" />
+                <span>
+                  <span class="nm block">{c.advisorName}</span>
+                  <span class="rl block">{c.advisorRole}</span>
+                </span>
+              </div>
+              <div class="mock-bar">
+                <span class="track block"><span class="fill"></span></span>
+                <p class="lbl">{c.formStep}</p>
+              </div>
+              <div class="mock-opts">
+                <p class="mock-opt" data-on>25–34</p>
+                <p class="mock-opt">35–44</p>
+                <p class="mock-opt">45–54</p>
+              </div>
+            </div>
+            <p class="mock-tag">{c.formTag}</p>
+          </div>
+
+          <!-- (b) WhatsApp CTA -->
+          <div class="wa">
+            <p class="text-[11px] font-semibold uppercase tracking-[.14em]" style="color:#78cfcf">{c.waTitle}</p>
+            <h3 class="mt-3">{c.waQuestion}</h3>
+            <p>{c.waBody}</p>
+            <div class="mt-5 flex items-center gap-3">
+              <img src={img('advisor.webp')} alt={c.advisorAlt} width="240" height="240" loading="lazy" decoding="async"
+                   class="size-11 rounded-full object-cover" />
+              <span>
+                <span class="block text-[15px] font-semibold">{c.advisorName}</span>
+                <span class="block text-xs" style="color:#a9b8cc">{c.advisorReply}</span>
+              </span>
+            </div>
+            <span class="wa-btn"><Icon name="arrow" size={15} />{c.waButton}</span>
+          </div>
+
+          <!-- (c) site-wide advisor card -->
+          <div>
+            <div class="adv">
+              <img src={img('advisor.webp')} alt={c.advisorAlt} width="240" height="240" loading="lazy" decoding="async" />
+              <span>
+                <span class="lb block">{c.cardLabel}</span>
+                <span class="nm block">{c.advisorName}</span>
+                <span class="rl block">{c.advisorRole}</span>
+              </span>
+              <span class="wa-ico" aria-hidden="true"><Icon name="arrow" size={16} /></span>
+            </div>
+            <p class="mt-3 text-[13px]" style="color:var(--p-muted)">{c.cardNote}</p>
+          </div>
+        </div>
+
+        <p class="mt-12 text-[11px] font-semibold uppercase tracking-[.14em]" style="color:var(--p-muted)">{c.pillsLabel}</p>
+        <ul class="mt-4 flex flex-wrap gap-2.5">
+          {TREATMENTS.map((tr) => (
+            <li>
+              <a class="pill" href={`${study.clientUrl}${tr.slug}/`} target="_blank" rel="noopener noreferrer">
+                {tr.name}<Icon name="arrow" size={14} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== IMAGERY & ILLUSTRATIONS ===================== -->
+    <section style="background:var(--p-surface)">
+      <div class="case-wrap">
+        <div class="max-w-2xl">
+          <span class="eyebrow-case">{c.imgEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.8vw,44px)]">{c.imgTitle}</h2>
+          <p class="lead-case mt-5">{c.imgBody}</p>
+        </div>
+        <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {INFOGRAPHICS.map((g) => (
+            <li class="info-tile">
+              <img src={img(`info/${g.src}.webp`)} alt={g.alt[lang]}
+                   width="720" height="400" loading="lazy" decoding="async" />
+              <p class="info-note">{c.imgNote}</p>
+            </li>
+          ))}
+        </ul>
+        <figure class="mt-12">
+          <div class="frame">
+            <img src={img('site-at-a-glance.webp')} alt={c.glanceAlt}
+                 width="1600" height="1442" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="mt-4 max-w-2xl text-[15px] leading-relaxed" style="color:var(--p-muted)">
+            {c.glanceCaption}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== MOTION ===================== -->
+    <section>
+      <div class="case-wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+        <div class="self-center">
+          <span class="eyebrow-case">{c.motionEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.6vw,42px)]">{c.motionTitle}</h2>
+          <p class="lead-case mt-5">{c.motionBody}</p>
+          <p class="mt-6 text-[13px] uppercase tracking-[.12em]" style="color:var(--p-muted)">{c.motionNote}</p>
+        </div>
+        <!-- Silent loop. preload="none" and a poster mean a visitor who never
+             scrolls this far downloads nothing but the still. -->
+        <figure class="relative m-0">
+          <div class="frame border" style="border-color:var(--p-line)">
+            <video
+              id="lp-loop"
+              class="block h-auto w-full"
+              poster={img('video/poster-desktop.webp')}
+              width="1920" height="1080"
+              muted loop playsinline preload="none"
+              aria-label={c.motionTitle}
+              data-sources={JSON.stringify([
+                { src: '/cases/esteworld-usa/video/lp-mobile.mp4', type: 'video/mp4', media: '(max-width: 640px)' },
+                { src: '/cases/esteworld-usa/video/lp-desktop.mp4', type: 'video/mp4' },
+              ])}
+            ></video>
+          </div>
+          <button
+            type="button" id="lp-loop-toggle"
+            class="b b-line absolute bottom-4 right-4 !px-4 !py-2 !text-sm"
+            style="background:rgba(255,255,255,.92);border-color:var(--p-line)"
+            data-play={c.playLabel} data-pause={c.pauseLabel}
+          >{c.pauseLabel}</button>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== MIGRATION ===================== -->
+    <section>
+      <div class="case-wrap grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+        <div class="self-center">
+          <span class="eyebrow-case">{c.migEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.8vw,44px)]">{c.migTitle}</h2>
+          <p class="lead-case mt-5">{c.migBody}</p>
+        </div>
+        <div class="self-center">
+          <div class="mb-3 flex justify-between text-[11px] font-semibold uppercase tracking-[.14em]"
+               style="color:var(--p-muted)">
+            <span>{c.migOld}</span><span>{c.migNew}</span>
+          </div>
+          <ul class="mig">
+            {REDIRECTS.map((r) => (
+              <li class="mig-row">
+                <span class="mig-url mig-old">{r.from}</span>
+                <span class="mig-arrow">301<Icon name="arrow" size={14} /></span>
+                <span class="mig-url mig-new">{r.to}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-4 text-[13px]" style="color:var(--p-muted)">{c.migNote}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VISIBILITY ===================== -->
+    <section style="background:var(--p-surface)">
+      <div class="case-wrap">
+        <div class="max-w-2xl">
+          <span class="eyebrow-case">{c.visEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.8vw,44px)]">{c.visTitle}</h2>
+        </div>
+        <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
+          <ul class="grid gap-3 self-start">
+            {c.visChecks.map((k) => (
+              <li class="flex items-start gap-3 text-[15px] leading-relaxed">
+                <Icon name="check" size={17} class="mt-0.5 shrink-0" />
+                <span>{k}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="grid gap-6">
+            <figure>
+              <div class="serp">
+                <p class="u">{c.serpUrl}</p>
+                <p class="t">{c.serpTitle}</p>
+                <p class="d">{c.serpDesc}</p>
+              </div>
+              <figcaption class="mt-3 text-[13px]" style="color:var(--p-muted)">{c.serpCaption}</figcaption>
+            </figure>
+            <figure>
+              <div class="llms">
+                <pre><span class="h"># Esteworld USA</span>
+
+&gt; Esteworld USA is the U.S. patient office of Esteworld Health Group,
+&gt; which has provided aesthetic and health services in Istanbul, Turkey,
+&gt; since 1994.
+
+<span class="h">Key facts:</span>
+
+- Procedures are performed in Istanbul, Turkey, not at the New Jersey
+  office. The New Jersey office handles consultations, treatment
+  planning, travel coordination and follow-up.
+- Surgical treatment plans and quotes are prepared individually after a
+  consultation. Non-surgical treatment pages list per-session prices.
+
+<span class="h">## Body contouring</span>
+
+- [Liposuction](liposuction-turkey/): treatment areas, candidacy,
+  procedure and recovery.
+- [Tummy Tuck](tummy-tuck-turkey/): abdominoplasty: who it suits,
+  procedure steps and recovery.</pre>
+              </div>
+              <figcaption class="mt-3 text-[13px]" style="color:var(--p-muted)">{c.llmsCaption}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DESIGN ===================== -->
+    <section>
+      <div class="case-wrap grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+        <div class="self-center">
+          <span class="eyebrow-case">{c.dsnEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.8vw,44px)]">{c.dsnTitle}</h2>
+          <p class="lead-case mt-5">{c.dsnBody}</p>
+          <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {PALETTE.map((p) => (
+              <li class="swatch">
+                <span class="chip block" style={`background:${p.hex}`}></span>
+                <span class="mt block">
+                  <span class="nm block">{lang === 'tr' ? p.tr : p.en}</span>
+                  <span class="hx block">{p.hex}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <figure class="self-center">
+          <div class="swirl-host rounded-2xl" style="background:var(--este-navy);min-height:300px">
+            <img class="swirl" src={img('swirl-white.webp')} alt={c.dsnSwirlAlt}
+                 width="900" height="900" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="mt-3 text-[13px]" style="color:var(--p-muted)">{c.dsnSwirl}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== WHERE IT STANDS ===================== -->
+    <section class="on-dark swirl-host">
+      <img class="swirl" src={img('swirl-white.webp')} alt="" aria-hidden="true"
+           width="900" height="900" loading="lazy" decoding="async" />
+      <div class="case-wrap grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+        <div class="self-center">
+          <span class="eyebrow-case">{c.resEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.8vw,44px)]">{c.resTitle}</h2>
+          {c.resBody.map((p) => <p class="lead-case mt-5">{p}</p>)}
+          <a class="b b-line mt-8" href={study.clientUrl} target="_blank" rel="noopener noreferrer">
+            {c.ctaVisit}<Icon name="arrow" size={17} />
+          </a>
+        </div>
+        <div class="frame self-center">
+          <img src={img('site-nosejob.webp')} alt={c.resAlt}
+               width="1600" height="1000" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TEAM ===================== -->
+    <section style="background:var(--p-surface)">
+      <div class="case-wrap">
+        <div class="max-w-2xl">
+          <span class="eyebrow-case">{c.teamEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.6vw,42px)]">{c.teamTitle}</h2>
+          <p class="lead-case mt-5">{c.teamLead}</p>
+        </div>
+        <ul class="mt-12 grid gap-6 md:grid-cols-3">
+          {TEAM.map((m) => {
+            const info = about.team[m.id];
+            return (
+              <li class="card flex flex-col items-start p-7">
+                <img src={m.photo} alt={`${m.name}, ${info.role}, DeepInsights.studio`}
+                     width="88" height="88" loading="lazy" decoding="async"
+                     class="size-20 rounded-full object-cover" />
+                <h3 class="mt-5 text-lg">{m.name}</h3>
+                <p class="mt-1 text-sm" style="color:var(--p-accent)">{info.role}</p>
+                <p class="mt-3 text-[15px] leading-relaxed" style="color:var(--p-muted)">{info.bio}</p>
+                {m.sameAs.length > 0 && (
+                  <ul class="mt-5 flex gap-2.5">
+                    {m.sameAs.map((url) => <li><SocialIcon url={url} name={m.name} /></li>)}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== NEXT CASE STUDY ===================== -->
+    <section class="!pb-0">
+      <div class="case-wrap">
+        <a href={nextUrl} class="card group grid overflow-hidden lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <div class="frame frame-fill !rounded-none">
+            <img src={medlinko.cover} width="1600" height="1000" loading="lazy" decoding="async"
+                 alt={lang === 'tr' ? 'Medlinko web sitesinin ana sayfası' : 'The Medlinko website home page'} />
+          </div>
+          <div class="flex flex-col justify-center p-7 md:p-10">
+            <span class="eyebrow-case">{c.nextLabel}</span>
+            <h2 class="mt-4 text-[clamp(24px,2.8vw,34px)]">{c.nextTitle}</h2>
+            <p class="lead-case mt-4">{c.nextLead}</p>
+            <span class="mt-6 inline-flex items-center gap-2 text-[15px] font-medium" style="color:var(--p-accent)">
+              {content[lang].cases.readCase}<Icon name="arrow" size={16} />
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== CLOSE ===================== -->
+    <section class="on-dark swirl-host">
+      <img class="swirl" src={img('swirl-white.webp')} alt="" aria-hidden="true"
+           width="900" height="900" loading="lazy" decoding="async" />
+      <div class="case-wrap max-w-2xl text-center mx-auto">
+        <h2 class="text-[clamp(26px,3.2vw,38px)]">{c.closeTitle}</h2>
+        <p class="lead-case mx-auto mt-4">{c.closeLead}</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a class="b b-solid" href={path('contact', lang)}>{c.closeCta}<Icon name="arrow" size={17} /></a>
+          <a class="b b-line" href={study.clientUrl} target="_blank" rel="noopener noreferrer">{c.closeAlt}</a>
+        </div>
+        <p class="mt-10 text-[13px]" style="color:var(--p-inv-muted)">{c.credits}</p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script is:inline>
+  /* The loop only fetches once it is on screen, and a visitor who prefers
+     less motion gets the poster and a Play button instead. */
+  (function () {
+    var v = document.getElementById('lp-loop');
+    var btn = document.getElementById('lp-loop-toggle');
+    if (!v || !btn) return;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var attached = false;
+    function attach() {
+      if (attached) return;
+      attached = true;
+      JSON.parse(v.dataset.sources).forEach(function (s) {
+        var el = document.createElement('source');
+        el.src = s.src; el.type = s.type;
+        if (s.media) el.media = s.media;
+        v.appendChild(el);
+      });
+      v.load();
+    }
+    function label() { btn.textContent = v.paused ? btn.dataset.play : btn.dataset.pause; }
+    btn.addEventListener('click', function () {
+      attach();
+      if (v.paused) { v.play().catch(function () {}); } else { v.pause(); }
+      label();
+    });
+    if (calm) { btn.textContent = btn.dataset.play; return; }
+    if (!('IntersectionObserver' in window)) { attach(); return; }
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        attach();
+        v.play().then(label).catch(function () { label(); });
+        obs.disconnect();
+      });
+    }, { rootMargin: '200px' }).observe(v);
+  })();
+</script>

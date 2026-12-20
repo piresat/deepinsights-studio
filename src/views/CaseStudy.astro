@@ -9,6 +9,7 @@ import { useT } from '../i18n/ui';
 import { content } from '../i18n/pages';
 import { path, casePath, caseAlternates } from '../i18n/routes';
 import { caseCopy, type CaseStudy } from '../i18n/cases';
+import { esteworld } from '../i18n/cases-esteworld';
 import { caseStudyNodes } from '../lib/schema';
 
 export interface Props { lang: Lang; study: CaseStudy; }
@@ -25,6 +26,10 @@ const crumbs = [
   { name: study.client, url: pathname },
 ];
 const first = study.treatments[0];
+
+/* The next-case card. Points at the other study, whichever this one is. */
+const next = study.slug === esteworld.slug ? study : esteworld;
+const nextUrl = casePath(next.slug, lang);
 ---
 <Base
   lang={lang}
@@ -34,7 +39,7 @@ const first = study.treatments[0];
   alternates={caseAlternates(study.slug)}
   active="cases"
   ogType="article"
-  ogImage={study.cover}
+  ogImage={`/cases/${study.slug}/og${lang === 'tr' ? '-tr' : ''}.png`}
   crumbs={crumbs}
   schema={{ pageType: 'ItemPage', primaryImage: study.cover, extra: caseStudyNodes(study, lang, pageUrl) }}
 >
@@ -433,6 +438,28 @@ const first = study.treatments[0];
             );
           })}
         </ul>
+      </div>
+    </section>
+
+    <!-- ============ NEXT CASE STUDY ============ -->
+    <section class="!pb-0">
+      <div class="case-wrap">
+        <a href={nextUrl} class="card group grid overflow-hidden lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <div class="frame frame-fill !rounded-none">
+            <img src={next.cover} width="1600" height="1000" loading="lazy" decoding="async"
+                 alt={lang === 'tr'
+                   ? 'Esteworld USA web sitesinin ana sayfası'
+                   : 'The Esteworld USA website home page'} />
+          </div>
+          <div class="flex flex-col justify-center p-7 md:p-10">
+            <span class="eyebrow-case">{c.nextLabel}</span>
+            <h2 class="mt-4 text-[clamp(24px,2.8vw,34px)]">{c.nextTitle}</h2>
+            <p class="lead-case mt-4">{c.nextLead}</p>
+            <span class="mt-6 inline-flex items-center gap-2 text-[15px] font-medium" style="color:var(--p-accent)">
+              {content[lang].cases.readCase}<Icon name="arrow" size={16} />
+            </span>
+          </div>
+        </a>
       </div>
     </section>
 

@@ -5,7 +5,7 @@ import {
 } from '../consts';
 import { content } from '../i18n/pages';
 import { path, insightPath, casePath } from '../i18n/routes';
-import { CASES, caseCopy } from '../i18n/cases';
+import { CASES, summaryCopy } from '../i18n/cases';
 import { getInsights, parseId, isoDate } from '../lib/insights';
 
 /* llms.txt — the llmstxt.org convention. A compact, machine-readable
@@ -65,7 +65,7 @@ export const GET: APIRoute = async () => {
   L('## Case studies');
   L();
   for (const c of CASES) {
-    const cc = caseCopy(c, 'en');
+    const cc = summaryCopy(c, 'en');
     L(`- **${c.client}** (${c.year}, ${c.sector.en}, ${c.market.en}) — ${SITE_URL}${casePath(c.slug, 'en')}`);
     L(`  ${cc.meta.description}`);
     L(`  Turkish: ${SITE_URL}${casePath(c.slug, 'tr')}`);

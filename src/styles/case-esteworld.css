@@ -1,0 +1,220 @@
+/* ====================================================================
+   Esteworld USA case study — art direction.
+
+   A palette and a handful of extra modules layered on top of case.css,
+   not a second design system. The skeleton, the type scale and every
+   shared component (.b, .card, .frame, .on-dark, .eyebrow-case) come
+   from there unchanged. What differs is colour, and that comes from the
+   client's own brand rather than from the studio's.
+
+   Esteworld's palette, read off the live site:
+     navy #132440 · petrol #16476A · teal #3B9797 · crimson #BF092F
+   Red is almost absent on their site, so it is almost absent here: it
+   appears once, on the migration diagram, marking the URL that is gone.
+   ==================================================================== */
+
+.case-este {
+  --p-bg: #f4f6f8;
+  --p-surface: #e8edf2;
+  --p-ink: #132440;
+  --p-muted: #55657c;
+  --p-line: #d3dbe4;
+
+  /* The brand teal #3B9797 is 2.9:1 on white — a mark, not a text
+     colour. Petrol #16476A is 8.1:1, so that carries anything readable. */
+  --p-accent: #16476A;
+  --p-accent-ink: #ffffff;
+
+  --p-inv-bg: #132440;
+  --p-inv-surface: #1b3050;
+  --p-inv-ink: #eef2f6;
+  --p-inv-muted: #a9b8cc;
+
+  --este-navy: #132440;
+  --este-petrol: #16476A;
+  --este-teal: #3B9797;
+  --este-crimson: #BF092F;
+}
+
+/* ---------- overrides of shared components ---------- */
+.case-este .b-solid:hover { background: #0f3550; }
+.case-este .on-dark .eyebrow-case { color: #78cfcf; }
+.case-este .on-dark .card { background: var(--p-inv-surface); border-color: #2c466b; }
+/* Petrol on navy is 1.6:1, so the solid button all but vanishes on a dark
+   section. White with navy text reads as a button at a glance. */
+.case-este .on-dark .b-solid { background: #fff; color: var(--p-inv-bg); }
+.case-este .on-dark .b-solid:hover { background: #dce6f1; }
+.case-este .on-dark .b-line { border-color: #41587a; }
+.case-este .on-dark .b-line:hover { border-color: var(--p-inv-ink); }
+
+/* ---------- swirl watermark ----------
+   The mark Esteworld uses on their own dark sections, at the opacity
+   they use it: present, off the edge, never competing with the text. */
+.case-este .swirl-host { position: relative; overflow: hidden; isolation: isolate; }
+.case-este .swirl {
+  position: absolute; z-index: 0; pointer-events: none; user-select: none;
+  right: -14%; top: 50%; translate: 0 -50%;
+  width: min(760px, 86vw); height: auto; opacity: .045;
+}
+.case-este .swirl-host > :not(.swirl) { position: relative; z-index: 1; }
+
+/* ---------- phone frame ---------- */
+.case-este .phone {
+  border: 9px solid #0d1b2f; border-radius: 34px; overflow: hidden;
+  box-shadow: 0 26px 50px -26px rgba(19, 36, 64, .55);
+  background: #0d1b2f; width: 100%;
+}
+.case-este .phone img { display: block; width: 100%; height: auto; }
+
+/* ---------- enquiry-form mockup ----------
+   Coded, not screenshotted, so it stays sharp and readable by a screen
+   reader. It mirrors the live form; it is not the live form. */
+.case-este .mock {
+  background: #fff; border: 1px solid var(--p-line); border-radius: 16px;
+  box-shadow: 0 18px 38px -28px rgba(19, 36, 64, .5);
+}
+.case-este .mock-head { padding: 20px 22px 0; }
+.case-este .mock-eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--este-teal);
+}
+.case-este .mock-title { font-size: clamp(19px, 2vw, 23px); margin-top: 7px; }
+.case-este .mock-advisor {
+  display: flex; align-items: center; gap: 11px;
+  margin: 16px 22px 0; padding: 11px 13px;
+  background: var(--este-navy); border-radius: 12px; color: #fff;
+}
+.case-este .mock-advisor img { width: 38px; height: 38px; border-radius: 999px; object-fit: cover; }
+.case-este .mock-advisor .nm { font-size: 14px; font-weight: 600; line-height: 1.25; }
+.case-este .mock-advisor .rl { font-size: 12px; color: #a9b8cc; line-height: 1.3; }
+.case-este .mock-bar { margin: 18px 22px 0; }
+.case-este .mock-bar .track { height: 4px; border-radius: 999px; background: var(--p-surface); overflow: hidden; }
+.case-este .mock-bar .fill { display: block; height: 100%; width: 25%; background: var(--este-teal); border-radius: 999px; }
+.case-este .mock-bar .lbl { margin-top: 8px; font-size: 12px; color: var(--p-muted); }
+.case-este .mock-opts { display: grid; gap: 8px; padding: 16px 22px 22px; }
+.case-este .mock-opt {
+  border: 1px solid var(--p-line); border-radius: 10px; padding: 11px 14px;
+  font-size: 14px; color: var(--p-ink); background: #fff;
+}
+.case-este .mock-opt[data-on] { border-color: var(--este-petrol); background: #eef4f9; font-weight: 600; }
+.case-este .mock-tag {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
+  font-size: 12px; color: var(--p-muted);
+}
+.case-este .mock-tag::before {
+  content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--este-teal);
+}
+
+/* ---------- WhatsApp CTA + advisor card mockups ---------- */
+.case-este .wa {
+  background: var(--este-navy); color: #fff; border-radius: 16px; padding: 24px;
+}
+.case-este .wa h3 { font-size: clamp(18px, 1.9vw, 22px); }
+.case-este .wa p { color: #b9c6d8; font-size: 14px; line-height: 1.6; margin-top: 8px; }
+.case-este .wa-btn {
+  display: inline-flex; align-items: center; gap: 9px; margin-top: 18px;
+  background: #25D366; color: #06240f; border-radius: 999px;
+  padding: 11px 20px; font-size: 14px; font-weight: 600;
+}
+.case-este .adv {
+  display: flex; align-items: center; gap: 12px;
+  background: #fff; border: 1px solid var(--p-line); border-radius: 14px; padding: 14px 16px;
+}
+.case-este .adv img { width: 44px; height: 44px; border-radius: 999px; object-fit: cover; }
+.case-este .adv .lb {
+  font-size: 10px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--este-teal);
+}
+.case-este .adv .nm { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.case-este .adv .rl { font-size: 12.5px; color: var(--p-muted); line-height: 1.3; }
+.case-este .adv .wa-ico {
+  margin-left: auto; width: 38px; height: 38px; border-radius: 999px;
+  background: #25D366; color: #06240f;
+  display: flex; align-items: center; justify-content: center; flex: none;
+}
+
+/* ---------- migration diagram ---------- */
+.case-este .mig { display: grid; gap: 10px; }
+.case-este .mig-row {
+  display: grid; align-items: center; gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  background: #fff; border: 1px solid var(--p-line); border-radius: 12px; padding: 13px 15px;
+}
+.case-este .mig-url {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px; overflow-wrap: anywhere;
+}
+.case-este .mig-old { color: var(--este-crimson); text-decoration: line-through; text-decoration-thickness: 1px; }
+.case-este .mig-new { color: var(--este-petrol); font-weight: 600; }
+.case-este .mig-arrow {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  color: var(--p-muted);
+}
+@media (max-width: 640px) {
+  /* Stacked. Rotating the whole badge would stand "301" on its end, so
+     only the arrow glyph turns to point at the new URL below. */
+  .case-este .mig-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .case-este .mig-arrow { justify-self: start; }
+  .case-este .mig-arrow svg { transform: rotate(90deg); }
+}
+
+/* ---------- search-result preview ---------- */
+.case-este .serp {
+  background: #fff; border: 1px solid var(--p-line); border-radius: 12px; padding: 20px 22px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  max-width: 620px;
+}
+.case-este .serp .u { font-size: 13px; color: #4d6075; }
+.case-este .serp .t { font-size: 19px; line-height: 1.3; color: #1a0dab; margin-top: 4px; }
+.case-este .serp .d { font-size: 14px; line-height: 1.58; color: #4d5156; margin-top: 6px; }
+
+/* ---------- llms.txt excerpt ---------- */
+.case-este .llms {
+  background: var(--este-navy); color: #dbe5f0; border-radius: 14px;
+  padding: 20px 22px; overflow-x: auto;
+}
+.case-este .llms pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0;
+}
+.case-este .llms .h { color: #78cfcf; }
+/* Narrow screens: re-wrapping a file excerpt breaks its shape, so let the
+   block scroll sideways and keep the lines as they are written. */
+@media (max-width: 640px) {
+  .case-este .llms pre { white-space: pre; overflow-wrap: normal; font-size: 11.5px; }
+}
+
+/* ---------- palette swatches ---------- */
+.case-este .swatch { border-radius: 12px; overflow: hidden; border: 1px solid var(--p-line); background: #fff; }
+.case-este .swatch .chip { height: 76px; }
+.case-este .swatch .mt { padding: 10px 12px; }
+.case-este .swatch .nm { font-size: 13.5px; font-weight: 600; }
+.case-este .swatch .hx {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px; color: var(--p-muted); margin-top: 2px;
+}
+
+/* ---------- treatment pills ---------- */
+.case-este .pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid var(--p-line); background: #fff; border-radius: 999px;
+  padding: 9px 16px; font-size: 14px; color: var(--p-ink);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.case-este .pill:hover { border-color: var(--este-petrol); transform: translateY(-1px); }
+
+/* ---------- infographic tiles ---------- */
+/* The source illustrations differ in height, so a row would leave the
+   shorter ones stranded at the top. The column centres them and keeps the
+   note on the baseline. */
+.case-este .info-tile {
+  background: #fff; border: 1px solid var(--p-line); border-radius: 12px; padding: 14px;
+  display: flex; flex-direction: column;
+}
+.case-este .info-tile img { display: block; width: 100%; height: auto; margin: auto 0; }
+.case-este .info-note { margin-top: 9px; font-size: 11.5px; color: var(--p-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .case-este .pill, .case-este .b { transition: none; }
+}

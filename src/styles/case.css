@@ -105,6 +105,12 @@
 .case .frame img { display: block; width: 100%; height: auto; transition: transform .45s ease; }
 .case .frame:hover img, .case a:hover .frame img { transform: scale(1.025); }
 
+/* A grid child stretches by default, so a frame beside a taller column
+   shows its own background under the screenshot. frame-fill crops the
+   shot from the top to the row height instead. */
+.case .frame-fill { height: 100%; }
+.case .frame-fill img { height: 100%; object-fit: cover; object-position: top; }
+
 /* A grid track defaults to min-content, so one long line inside a child
    (the llms.txt block) widens the whole column and the page scrolls
    sideways. Every grid child may shrink. */

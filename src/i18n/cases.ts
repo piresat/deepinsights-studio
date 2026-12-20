@@ -1,4 +1,5 @@
 import type { Lang } from '../consts';
+import { esteworld } from './cases-esteworld';
 
 /* ====================================================================
    Case studies. One entry per client, both languages side by side so
@@ -71,6 +72,10 @@ export interface CaseContent {
   teamEyebrow: string;
   teamTitle: string;
   teamLead: string;
+
+  nextLabel: string;
+  nextTitle: string;
+  nextLead: string;
 
   closeEyebrow: string;
   closeTitle: string;
@@ -257,6 +262,11 @@ export const medlinko: CaseStudy = {
     teamTitle: 'Who worked on this',
     teamLead: 'A small senior team. The people below ran the project from brief to launch.',
 
+    nextLabel: 'Next case study',
+    nextTitle: 'Esteworld USA',
+    nextLead:
+      'A 44-page U.S. site for an Istanbul clinic group: treatment pages, a consultation form built for American patients, and the redirects that kept the old URLs working.',
+
     closeEyebrow: 'Next project',
     closeTitle: "Let's talk about your health tourism brand.",
     closeLead:
@@ -389,6 +399,11 @@ export const medlinko: CaseStudy = {
     teamTitle: 'Bu projede kimler çalıştı',
     teamLead: 'Küçük ve kıdemli bir ekip. Projeyi brief\u2019ten yayına kadar aşağıdaki isimler yürüttü.',
 
+    nextLabel: 'Sıradaki vaka çalışması',
+    nextTitle: 'Esteworld USA',
+    nextLead:
+      'İstanbul merkezli bir klinik grubu için 44 sayfalık ABD sitesi: tedavi sayfaları, Amerikalı hastalar için kurgulanmış danışma formu ve eski adresleri ayakta tutan yönlendirmeler.',
+
     closeEyebrow: 'Sıradaki proje',
     closeTitle: 'Sağlık turizmi markanızı konuşalım.',
     closeLead:
@@ -400,11 +415,34 @@ export const medlinko: CaseStudy = {
   },
 };
 
-export const CASES: CaseStudy[] = [medlinko];
+/* ------------------------------------------------------------------ */
+/* The index, the sitemap and llms.txt only ever need this much of a    */
+/* case study. Each study keeps its own full shape in its own file,     */
+/* because the stories are not the same shape.                          */
+/* ------------------------------------------------------------------ */
+export interface CaseSummary {
+  slug: string;
+  client: string;
+  clientUrl: string;
+  year: string;
+  sector: Record<Lang, string>;
+  market: Record<Lang, string>;
+  cover: string;
+  en: { meta: { title: string; description: string }; eyebrow: string; lead: string; facts: { label: string; value: string }[] };
+  tr: { meta: { title: string; description: string }; eyebrow: string; lead: string; facts: { label: string; value: string }[] };
+}
 
-export function getCase(slug: string): CaseStudy | undefined {
+/* Newest first: this is the order the index page shows. */
+export const CASES: CaseSummary[] = [esteworld, medlinko];
+
+export function getCase(slug: string): CaseSummary | undefined {
   return CASES.find((c) => c.slug === slug);
 }
 export function caseCopy(c: CaseStudy, lang: Lang): CaseContent {
+  return lang === 'tr' ? c.tr : c.en;
+}
+
+/** The subset the index card needs, for any study. */
+export function summaryCopy(c: CaseSummary, lang: Lang) {
   return lang === 'tr' ? c.tr : c.en;
 }

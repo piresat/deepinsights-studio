@@ -1,9 +1,12 @@
 ---
 import CaseStudy from '../../../views/CaseStudy.astro';
-import { CASES } from '../../../i18n/cases';
+import CaseStudyEsteworld from '../../../views/CaseStudyEsteworld.astro';
+import { CASES, medlinko } from '../../../i18n/cases';
 export function getStaticPaths() {
-  return CASES.map((study) => ({ params: { slug: study.slug }, props: { study } }));
+  return CASES.map((study) => ({ params: { slug: study.slug }, props: { slug: study.slug } }));
 }
-const { study } = Astro.props;
+const { slug } = Astro.props;
 ---
-<CaseStudy lang="tr" study={study} />
+{slug === 'esteworld-usa'
+  ? <CaseStudyEsteworld lang="tr" />
+  : <CaseStudy lang="tr" study={medlinko} />}

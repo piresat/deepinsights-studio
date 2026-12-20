@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { useT } from '../i18n/ui';
+const t = useT('en');
+---
+<Base
+  lang="en"
+  title="Page not found"
+  description="The page you are looking for has moved or no longer exists. Browse our services, insights or get in touch with DeepInsights.studio instead."
+  pathname="/404"
+  alternates={{ en: '/404' }}
+  noindex
+>
+  <section class="flex min-h-[60vh] items-center bg-cyan-pale py-24">
+    <div class="wrap max-w-xl text-center">
+      <p class="text-6xl font-bold text-teal-ink">404</p>
+      <h1 class="mt-4 text-3xl font-bold text-navy md:text-4xl">{t('404.title')}</h1>
+      <p class="mt-4 text-navy/65">{t('404.body')}</p>
+      <p class="mt-2 text-sm text-navy/45">Bu sayfa taşınmış ya da artık mevcut değil.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a href="/" class="btn-primary">{t('404.cta')}<Icon name="arrow" size={18} /></a>
+        <a href="/tr" class="btn-ghost-dark">Türkçe ana sayfa</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,115 @@
+---
+import { WEB3FORMS_KEY, EMAIL, MARKETS, type Lang } from '../consts';
+import { useT } from '../i18n/ui';
+export interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useT(lang);
+
+const countries = [
+  ...MARKETS.map((m) => m.name),
+  lang === 'tr' ? 'Avrupa — diğer' : 'Europe — other',
+  lang === 'tr' ? 'Orta Doğu' : 'Middle East',
+  lang === 'tr' ? 'Diğer' : 'Other',
+];
+const field = 'w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-navy placeholder:text-navy/35 transition-colors focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/25';
+const labelCls = 'mb-1.5 block text-sm font-medium text-navy';
+---
+<form
+  id="contact-form"
+  method="POST"
+  action="https://api.web3forms.com/submit"
+  class="space-y-5"
+  novalidate
+>
+  <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+  <input type="hidden" name="subject" value="New enquiry — DeepInsights.studio" />
+  <input type="hidden" name="from_name" value="DeepInsights.studio website" />
+  <input type="hidden" name="language" value={lang} />
+  {/* Honeypot: bots fill it, humans never see it. */}
+  <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label class={labelCls} for="cf-name">{t('form.name')} <span class="text-teal-ink" aria-hidden="true">*</span></label>
+      <input id="cf-name" name="name" type="text" required autocomplete="name" class={field} />
+    </div>
+    <div>
+      <label class={labelCls} for="cf-email">{t('form.email')} <span class="text-teal-ink" aria-hidden="true">*</span></label>
+      <input id="cf-email" name="email" type="email" required autocomplete="email" class={field} />
+    </div>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label class={labelCls} for="cf-company">{t('form.company')}</label>
+      <input id="cf-company" name="company" type="text" autocomplete="organization" class={field} />
+    </div>
+    <div>
+      <label class={labelCls} for="cf-country">{t('form.country')}</label>
+      <select id="cf-country" name="country" class={field}>
+        <option value="">{t('form.countryPlaceholder')}</option>
+        {countries.map((c) => <option value={c}>{c}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label class={labelCls} for="cf-message">{t('form.message')} <span class="text-teal-ink" aria-hidden="true">*</span></label>
+    <textarea id="cf-message" name="message" rows="5" required placeholder={t('form.messagePlaceholder')} class={field}></textarea>
+  </div>
+
+  <button type="submit" class="btn-primary w-full sm:w-auto" data-submit>
+    <span data-label>{t('form.submit')}</span>
+  </button>
+
+  <p class="text-xs leading-relaxed text-navy/50">{t('form.privacyNote')}</p>
+
+  <p
+    id="cf-status"
+    role="status"
+    aria-live="polite"
+    class="hidden rounded-xl px-4 py-3 text-sm"
+    data-ok={t('form.success')}
+    data-err={`${t('form.error')} ${EMAIL}`}
+    data-sending={t('form.sending')}
+    data-send={t('form.submit')}
+  ></p>
+</form>
+
+<script is:inline>
+  // Without JS the form still posts to Web3Forms and the user lands on
+  // their thank-you page. With JS we keep them here.
+  (function () {
+    var f = document.getElementById('contact-form');
+    if (!f) return;
+    var s = document.getElementById('cf-status');
+    var btn = f.querySelector('[data-submit]');
+    var label = f.querySelector('[data-label]');
+
+    function show(kind, msg) {
+      s.textContent = msg;
+      s.className = 'rounded-xl px-4 py-3 text-sm ' +
+        (kind === 'ok' ? 'bg-teal/10 text-teal-ink' : 'bg-red-50 text-red-700');
+    }
+
+    f.addEventListener('submit', function (e) {
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      e.preventDefault();
+      btn.disabled = true;
+      label.textContent = s.dataset.sending;
+
+      fetch(f.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(f))),
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (r && r.success) { show('ok', s.dataset.ok); f.reset(); }
+          else { show('err', s.dataset.err); }
+        })
+        .catch(function () { show('err', s.dataset.err); })
+        .finally(function () { btn.disabled = false; label.textContent = s.dataset.send; });
+    });
+  })();
+</script>

@@ -1,0 +1,29 @@
+---
+import type { Lang } from '../consts';
+import { useT } from '../i18n/ui';
+export interface Props {
+  lang: Lang;
+  crumbs: { name: string; url: string }[];
+  dark?: boolean;
+  /** Inherit the surrounding ground instead of painting the site's pale cyan. */
+  plain?: boolean;
+}
+const { lang, crumbs, dark = false, plain = false } = Astro.props;
+const t = useT(lang);
+---
+<nav aria-label={t('nav.breadcrumb')} class:list={['pt-8', dark || plain ? '' : 'bg-cyan-pale']}>
+  <ol class:list={[
+    plain ? 'case-wrap' : 'wrap',
+    'flex flex-wrap items-center gap-2 text-sm',
+    dark ? 'text-white/50' : plain ? 'opacity-55' : 'text-navy/50',
+  ]}>
+    {crumbs.map((cr, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <span aria-hidden="true">/</span>}
+        {i < crumbs.length - 1
+          ? <a href={cr.url} class={dark ? 'hover:text-white' : plain ? 'hover:text-navy' : 'hover:text-navy'}>{cr.name}</a>
+          : <span class={dark ? 'text-white/75' : 'text-navy/70'} aria-current="page">{cr.name}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

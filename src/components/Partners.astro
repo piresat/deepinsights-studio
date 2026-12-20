@@ -1,0 +1,34 @@
+---
+import { PARTNERS, partnerAlt, type Lang } from '../consts';
+export interface Props { lang: Lang; eyebrow: string; title: string; }
+const { lang, eyebrow, title } = Astro.props;
+---
+<section class="bg-cyan-pale py-20 md:py-28" aria-labelledby="partners-title">
+  <div class="wrap">
+    <div class="reveal mb-12 text-center">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 id="partners-title" class="mt-4 text-3xl font-bold text-navy md:text-4xl">{title}</h2>
+    </div>
+
+    <ul class="reveal grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {PARTNERS.map((p) => (
+        <li class="flex h-32 items-center justify-center rounded-2xl bg-white p-5 shadow-sm ring-1 ring-navy/5 transition-shadow hover:shadow-md">
+          <img
+            src={p.src}
+            alt={partnerAlt(p, lang)}
+            title={p.name}
+            width={p.nw}
+            height={p.nh}
+            loading="lazy"
+            decoding="async"
+            style={`max-width:${p.w ?? 120}px`}
+            class:list={[
+              'w-auto object-contain opacity-80 transition-opacity hover:opacity-100',
+              p.tall ? 'max-h-20' : 'max-h-14',
+            ]}
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

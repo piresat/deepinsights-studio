@@ -1,0 +1,140 @@
+---
+import { type Lang } from '../consts';
+import { useT } from '../i18n/ui';
+import { path } from '../i18n/routes';
+
+export interface Props {
+  lang: Lang;
+  active?: string;
+  alternates: Partial<Record<Lang, string>>;
+}
+const { lang, active, alternates } = Astro.props;
+const t = useT(lang);
+
+const links = [
+  { key: 'home',     label: t('nav.home'),     href: path('home', lang) },
+  { key: 'about',    label: t('nav.about'),    href: path('about', lang) },
+  { key: 'services', label: t('nav.services'), href: path('services', lang) },
+  { key: 'cases',    label: t('nav.cases'),    href: path('cases', lang) },
+  { key: 'insights', label: t('nav.insights'), href: path('insights', lang) },
+  { key: 'contact',  label: t('nav.contact'),  href: path('contact', lang) },
+];
+
+const other: Lang = lang === 'en' ? 'tr' : 'en';
+const otherHref = alternates[other] ?? (other === 'en' ? '/' : '/tr');
+---
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-white/95 shadow-sm backdrop-blur-md transition-colors duration-300 data-[top]:border-white/10 data-[top]:bg-transparent data-[top]:shadow-none"
+>
+  <nav class="wrap" aria-label={lang === 'tr' ? 'Ana menü' : 'Main'}>
+    <div class="flex h-20 items-center justify-between gap-4">
+      <a href={path('home', lang)} class="shrink-0" aria-label={lang === 'tr' ? 'Ana sayfa' : 'Home'}>
+        <img
+          src="/logos/logo-dark.png"
+          srcset="/logos/logo-dark.png 1x, /logos/logo-dark@2x.png 2x"
+          alt="DeepInsights.studio"
+          width="150" height="40"
+          class="h-8 w-auto md:h-9 [[data-top]_&]:hidden"
+        />
+        <img
+          src="/logos/logo-white.png"
+          srcset="/logos/logo-white.png 1x, /logos/logo-white@2x.png 2x"
+          alt="DeepInsights.studio"
+          width="150" height="40"
+          class="hidden h-8 w-auto md:h-9 [[data-top]_&]:block"
+        />
+      </a>
+
+      <!-- Desktop -->
+      <div class="hidden items-center gap-5 xl:gap-7 lg:flex">
+        {links.map((l) => (
+          <a
+            href={l.href}
+            aria-current={active === l.key ? 'page' : undefined}
+            class:list={[
+              'text-sm font-medium transition-colors',
+              active === l.key
+                ? 'text-teal-ink [[data-top]_&]:text-teal-light'
+                : 'text-navy/70 hover:text-navy [[data-top]_&]:text-white/80 [[data-top]_&]:hover:text-white',
+            ]}
+          >{l.label}</a>
+        ))}
+
+        <a
+          href={otherHref}
+          hreflang={other}
+          lang={other}
+          rel="alternate"
+          aria-label={t('locale.switchLabel')}
+          class="rounded-full border border-navy/15 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-navy/70 transition-colors hover:border-navy/40 hover:text-navy [[data-top]_&]:border-white/25 [[data-top]_&]:text-white/80 [[data-top]_&]:hover:text-white"
+        >{other}</a>
+
+        <a href={path('contact', lang)} class="btn-primary !px-5 !py-2.5 !text-sm">{t('nav.cta')}</a>
+      </div>
+
+      <!-- Mobile toggle: checkbox only, works with JS disabled -->
+      <input type="checkbox" id="nav-toggle" class="peer sr-only" />
+      <label
+        for="nav-toggle"
+        class="-mr-2 cursor-pointer rounded-lg p-2 text-navy [[data-top]_&]:text-white lg:hidden"
+        aria-label={t('nav.menu')}
+      >
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="peer-checked:[&]:hidden">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </label>
+
+      <!-- Mobile panel -->
+      <div
+        class="absolute inset-x-0 top-20 grid grid-rows-[0fr] overflow-hidden bg-white shadow-xl transition-[grid-template-rows] duration-300 peer-checked:grid-rows-[1fr] lg:hidden"
+      >
+        <div class="min-h-0">
+          <div class="wrap flex flex-col gap-1 py-4">
+            {links.map((l) => (
+              <a
+                href={l.href}
+                aria-current={active === l.key ? 'page' : undefined}
+                class:list={[
+                  'rounded-lg px-2 py-3 text-base font-medium',
+                  active === l.key ? 'text-teal-ink' : 'text-navy/75',
+                ]}
+              >{l.label}</a>
+            ))}
+            <a
+              href={otherHref}
+              hreflang={other}
+              lang={other}
+              rel="alternate"
+              class="rounded-lg px-2 py-3 text-base font-medium text-navy/75"
+            >{t('locale.switchTo')}</a>
+            <a href={path('contact', lang)} class="btn-primary mt-2 w-full">{t('nav.cta')}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+{/* Spacer so content never hides under the fixed header */}
+<div class="h-20" data-header-spacer></div>
+
+<script is:inline>
+  // Progressive enhancement only — all links are already in the HTML.
+  (function () {
+    var h = document.getElementById('site-header');
+    if (!h) return;
+    var hero = document.querySelector('[data-dark-hero]');
+    function sync() {
+      if (hero && window.scrollY < 20) h.setAttribute('data-top', '');
+      else h.removeAttribute('data-top');
+    }
+    sync();
+    addEventListener('scroll', sync, { passive: true });
+    // Close the mobile panel after a tap on a link.
+    var cb = document.getElementById('nav-toggle');
+    h.addEventListener('click', function (e) {
+      if (cb && cb.checked && e.target.closest('a')) cb.checked = false;
+    });
+  })();
+</script>

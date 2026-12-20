@@ -1,0 +1,157 @@
+/* ====================================================================
+   About page — its own art direction, on the corporate colours.
+
+   Hero was dealt three times (taste-skill deal.mjs --type service):
+   photo, photo, film. All three need a leading photograph or a film
+   the studio does not have, and the skill's rule is to deal again
+   rather than fake one. So the hero is type: the position stated at
+   poster scale on the brand navy. No stock photography anywhere on
+   this page — every picture is the studio's own people, its clients'
+   logos or its real work.
+
+   The warm pair (amber on dark, clay on light) is the extra colour:
+   health tourism sites are uniformly cool blue, and warmth is what
+   stops this one reading as another clinic template.
+   ==================================================================== */
+
+.ab {
+  --navy:       #0b1f3a;
+  --navy-deep:  #071b2d;
+  --navy-soft:  #16304f;
+  --sand:       #f4efe6;
+  --sand-deep:  #e9e1d3;
+  --teal:       #00b3b1;   /* on dark  */
+  --teal-ink:   #00706e;   /* on light */
+  --amber:      #d98b4a;   /* on dark  — 6.1:1 on navy  */
+  --clay:       #8a4a1c;   /* on light — 6.0:1 on sand  */
+  --rule:       #d9d2c5;
+
+  background: var(--sand);
+  color: var(--navy);
+}
+
+.ab-wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 768px)  { .ab-wrap { padding-inline: 48px; } }
+@media (min-width: 1320px) { .ab-wrap { padding-inline: 80px; } }
+
+.ab section { padding-block: clamp(72px, 9vw, 128px); }
+
+/* ---- type ------------------------------------------------------- */
+.ab h1, .ab h2, .ab h3 {
+  font-family: "Sora", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.ab .display {
+  /* height-aware too: on a short laptop screen the three lines must
+     still leave room for the lead, the actions and the fact line */
+  font-size: clamp(38px, min(7.4vw, 10.4vh), 92px);
+  letter-spacing: -0.038em;
+  line-height: 1.015;
+}
+.ab .statement {
+  font-family: "Sora", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(26px, 3.6vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.ab .lede { font-size: clamp(17px, 1.25vw, 20px); line-height: 1.6; text-wrap: pretty; }
+
+.ab .kicker {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+}
+.ab .kicker::before { content: ""; width: 24px; height: 2px; background: currentColor; }
+
+/* ---- grounds ---------------------------------------------------- */
+.ab .on-navy  { background: var(--navy); color: #fff; }
+.ab .on-deep  { background: var(--navy-deep); color: #fff; }
+.ab .on-white { background: #fff; }
+.ab .on-navy .kicker,
+.ab .on-deep .kicker { color: var(--amber); }
+.ab .on-white .kicker,
+.ab section:not(.on-navy):not(.on-deep):not(.on-white) .kicker { color: var(--clay); }
+
+/* On a short laptop screen (768 to 880 tall) the hero's own rhythm
+   tightens so the whole of it — headline, lead, actions, facts —
+   still lands on the first screen instead of being cut. */
+@media (min-width: 1024px) and (max-height: 880px) {
+  .ab .hero-stack { --gap-s: .75; }
+  .ab .hero-stack .display { font-size: clamp(38px, min(6.2vw, 8.6vh), 76px); }
+  .ab .hero-stack > .kicker { margin-top: 20px; }
+  .ab .hero-stack > h1 { margin-top: 18px; }
+  .ab .hero-stack > .lede { margin-top: 20px; max-width: 46ch; }
+  .ab .hero-stack > .acts { margin-top: 26px; }
+  .ab .hero-stack > .facts { margin-top: 26px; }
+  .ab .hero-stack > .facts > div { padding-top: 14px; }
+}
+@media (min-width: 1024px) and (max-height: 790px) {
+  .ab .hero-stack .display { font-size: clamp(36px, min(5.4vw, 7.8vh), 64px); }
+  .ab .hero-stack > .lede { margin-top: 16px; }
+  .ab .hero-stack > .acts { margin-top: 22px; }
+  .ab .hero-stack > .facts { margin-top: 22px; }
+}
+
+/* ---- the hero's rule-and-facts line ----------------------------- */
+.ab .facts {
+  display: none;   /* a desktop line: below 1024 the next section carries it */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, .18);
+}
+@media (min-width: 1024px) { .ab .facts { display: grid; } }
+.ab .facts > div { padding: 20px 0 0; }
+.ab .facts dt {
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--amber);
+}
+.ab .facts dd { margin: 6px 0 0; font-size: 16px; color: rgba(255, 255, 255, .92); }
+
+/* ---- actions: one pair, they step and press --------------------- */
+.ab .act {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 15px 28px; border-radius: 999px; font-size: 16px; font-weight: 500;
+  border: 1px solid transparent; text-decoration: none;
+  transition: transform .16s ease, background-color .2s, border-color .2s, box-shadow .2s;
+}
+.ab .act-fill { background: var(--teal-ink); color: #fff; }
+.ab .act-fill:hover { background: #005c5b; transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); }
+.ab .on-navy .act-fill, .ab .on-deep .act-fill { background: var(--teal); color: var(--navy-deep); }
+.ab .on-navy .act-fill:hover, .ab .on-deep .act-fill:hover { background: #2fd3d0; }
+.ab .act-line { border-color: rgba(11,31,58,.22); color: var(--navy); }
+.ab .act-line:hover { border-color: var(--navy); transform: translateY(-2px); }
+.ab .on-navy .act-line, .ab .on-deep .act-line { border-color: rgba(255,255,255,.3); color: #fff; }
+.ab .on-navy .act-line:hover, .ab .on-deep .act-line:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+.ab .act:active { transform: translateY(0); }
+
+/* ---- one card family -------------------------------------------- */
+.ab .panel {
+  background: #fff; border: 1px solid var(--rule); border-radius: 16px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.ab a.panel:hover, .ab .panel-lift:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -20px rgba(11,31,58,.45); }
+.ab .on-navy .panel, .ab .on-deep .panel { background: var(--navy-soft); border-color: rgba(255,255,255,.12); }
+
+/* ---- a picture zooms inside its frame --------------------------- */
+.ab .shot { overflow: hidden; border-radius: 16px; background: var(--sand-deep); }
+.ab .shot img { display: block; width: 100%; height: auto; transition: transform .5s ease; }
+.ab a:hover .shot img, .ab .shot:hover img { transform: scale(1.025); }
+
+/* ---- the numbered rules ----------------------------------------- */
+.ab .rule-row { border-top: 1px solid var(--rule); }
+.ab .rule-row:last-child { border-bottom: 1px solid var(--rule); }
+.ab .rule-n {
+  font-family: "Sora", system-ui, sans-serif; font-size: 14px; font-weight: 600;
+  letter-spacing: .1em; color: var(--clay);
+}
+
+/* a grid track is min-content by default: let every child shrink */
+.ab .grid > *, .ab .grid > * > * { min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ab *, .ab *::before, .ab *::after {
+    transition-duration: .01ms !important; animation-duration: .01ms !important;
+  }
+}

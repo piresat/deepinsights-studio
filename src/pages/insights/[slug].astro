@@ -1,0 +1,33 @@
+---
+import InsightDetail from '../../views/InsightDetail.astro';
+import { getInsights, getTranslation, parseId } from '../../lib/insights';
+import { path } from '../../i18n/routes';
+import type { Lang } from '../../consts';
+
+export async function getStaticPaths() {
+  const lang: Lang = 'en';
+  const posts = await getInsights(lang);
+  return Promise.all(posts.map(async (entry) => {
+    const slug = parseId(entry.id).slug;
+    const tr = await getTranslation(entry.data.key, 'tr');
+    const alternates: Partial<Record<Lang, string>> = { en: `${path('insights','en')}/${slug}` };
+    if (tr) alternates.tr = `${path('insights','tr')}/${parseId(tr.id).slug}`;
+    const related = posts
+      .filter((p) => p.id !== entry.id)
+      .sort((a, b) => {
+        const score = (x: typeof a) => x.data.category === entry.data.category ? 0 : 1;
+        return score(a) - score(b) || b.data.date.valueOf() - a.data.date.valueOf();
+      })
+      .slice(0, 3)
+      .map((p) => ({
+        title: p.data.title,
+        category: p.data.category,
+        href: `${path('insights','en')}/${parseId(p.id).slug}`,
+      }));
+    return { params: { slug }, props: { entry, alternates, related } };
+  }));
+}
+
+const { entry, alternates, related } = Astro.props;
+---
+<InsightDetail lang="en" entry={entry} alternates={alternates} related={related} />

@@ -1,0 +1,148 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_URL, SITE_NAME, OG_LOCALE, type Lang } from '../consts';
+import { useT } from '../i18n/ui';
+import { buildGraph, type GraphOptions, type Crumb } from '../lib/schema';
+
+export interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path of this page, no origin, no trailing slash (except "/"). */
+  pathname: string;
+  /** Same page in every other language → hreflang. */
+  alternates: Partial<Record<Lang, string>>;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+  crumbs?: Crumb[];
+  schema?: Partial<GraphOptions>;
+  active?: string;
+}
+
+const {
+  lang, title, description, pathname, alternates,
+  ogType = 'website', ogImage,
+  noindex = false, crumbs = [], schema = {}, active,
+} = Astro.props;
+
+const t = useT(lang);
+
+const canonical = pathname === '/' ? `${SITE_URL}/` : `${SITE_URL}${pathname}`;
+
+/* Each language gets its own share card, so a Turkish link previews in Turkish. */
+const defaultOg = lang === 'tr' ? '/og-image-tr.png' : '/og-image.png';
+const og = ogImage ?? defaultOg;
+const absOg = og.startsWith('http') ? og : `${SITE_URL}${og}`;
+
+/* `title` is the finished <title>. Page copy sets it deliberately so it
+   stays inside Google's ~60-character display limit; only long-form
+   article titles, which have no brand suffix, are allowed to run over. */
+const fullTitle = title;
+
+const graph = buildGraph({
+  url: canonical,
+  title: fullTitle,
+  description,
+  lang,
+  crumbs,
+  ...schema,
+});
+
+/* hreflang: every language + x-default pointing at the English page. */
+const hrefLangs = Object.entries(alternates) as [Lang, string][];
+const xDefault = alternates.en ?? pathname;
+
+const preloadFonts = [
+  '/fonts/sora-latin-700.woff2',
+  '/fonts/jakarta-latin-400.woff2',
+];
+---
+<!doctype html>
+<html lang={lang === 'tr' ? 'tr' : 'en'} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1f3a" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta
+      name="robots"
+      content={noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+
+    {/* hreflang — tells Google the TR and EN pages are the same page */}
+    {hrefLangs.map(([l, p]) => (
+      <link rel="alternate" hreflang={l} href={p === '/' ? `${SITE_URL}/` : `${SITE_URL}${p}`} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={xDefault === '/' ? `${SITE_URL}/` : `${SITE_URL}${xDefault}`} />
+
+    {/* Open Graph */}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={absOg} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE_NAME} — ${title}`} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {Object.keys(alternates)
+      .filter((l) => l !== lang)
+      .map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l as Lang]} />)}
+
+    {/* Twitter / X */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absOg} />
+    <meta name="twitter:image:alt" content={`${SITE_NAME} — ${title}`} />
+
+    {/* Geo */}
+    <meta name="geo.region" content="TR-34" />
+    <meta name="geo.placename" content="Istanbul" />
+    <meta name="geo.position" content="41.0082;28.9784" />
+    <meta name="ICBM" content="41.0082, 28.9784" />
+
+    {/* Icons */}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    {/* Fonts are self-hosted: preload the two that paint first */}
+    {preloadFonts.map((f) => (
+      <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />
+    ))}
+
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} — Insights`} href="/rss.xml" />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
+  </head>
+
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-teal focus:px-5 focus:py-3 focus:text-white"
+    >
+      {t('nav.skip')}
+    </a>
+
+    <Nav lang={lang} active={active} alternates={alternates} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+  </body>
+</html>

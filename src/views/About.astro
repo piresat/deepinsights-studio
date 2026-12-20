@@ -1,0 +1,254 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import '../styles/about.css';
+import { TEAM, PARTNERS, partnerAlt, type Lang } from '../consts';
+import { useT } from '../i18n/ui';
+import { content } from '../i18n/pages';
+import { about as aboutCopy } from '../i18n/about';
+import { medlinko } from '../i18n/cases';
+import { path, alternatesFor, casePath } from '../i18n/routes';
+
+export interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useT(lang);
+const a = aboutCopy[lang];
+const roles = content[lang].about.team;
+const pathname = path('about', lang);
+
+const crumbs = [
+  { name: t('nav.home'), url: path('home', lang) },
+  { name: t('nav.about'), url: pathname },
+];
+---
+<Base
+  lang={lang}
+  title={a.meta.title}
+  description={a.meta.description}
+  pathname={pathname}
+  alternates={alternatesFor('about')}
+  active="about"
+  crumbs={crumbs}
+  schema={{ pageType: 'AboutPage', withTeam: true }}
+>
+  <div class="ab">
+    <!-- ================= HERO: the position, at poster scale ================= -->
+    <section class="on-deep relative -mt-20 flex min-h-[100svh] flex-col justify-end overflow-hidden !pb-10 !pt-28">
+      <!-- a quiet brand mark, drawn not photographed: no stock, no mood -->
+      <svg class="pointer-events-none absolute right-[-12%] top-[-6%] h-[120%] w-auto opacity-[0.07]"
+           viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <mask id="ab-petals">
+          <circle cx="50" cy="50" r="50" fill="#fff" />
+          <g fill="none" stroke="#000" stroke-width="12">
+            <circle cx="105" cy="-5" r="55.23" /><circle cx="-5" cy="-5" r="55.23" />
+            <circle cx="-5" cy="105" r="55.23" /><circle cx="105" cy="105" r="55.23" />
+          </g>
+        </mask>
+        <circle cx="50" cy="50" r="50" fill="#00b3b1" mask="url(#ab-petals)" />
+      </svg>
+
+      <div class="ab-wrap hero-stack relative z-10">
+        <Breadcrumb lang={lang} crumbs={crumbs} dark />
+        <span class="kicker mt-8 block">{a.eyebrow}</span>
+        <h1 class="display mt-7 max-w-[17ch]">
+          {a.h1.map((line, i) => (
+            <span class="block" style={i === a.h1Accent ? 'color:var(--teal)' : ''}>{line}</span>
+          ))}
+        </h1>
+        <p class="lede mt-8 max-w-[52ch] text-white/70">{a.lead}</p>
+
+        <div class="acts mt-10 flex flex-col gap-3 sm:flex-row">
+          <a class="act act-fill" href={path('contact', lang)}>{a.ctaPrimary}<Icon name="arrow" size={17} /></a>
+          <a class="act act-line" href={path('cases', lang)}>{a.ctaSecondary}</a>
+        </div>
+
+        <dl class="facts mt-10">
+          {a.facts.map((f) => (
+            <div><dt>{f.k}</dt><dd>{f.v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= POSITION ================= -->
+    <section aria-labelledby="ab-pos">
+      <div class="ab-wrap">
+        <!-- the hero's fact line, carried here on narrow screens -->
+        <dl class="mb-14 grid grid-cols-2 border-t lg:hidden" style="border-color:var(--rule)">
+          {a.facts.map((f) => (
+            <div class="border-b border-r py-4 pr-4 [&:nth-child(2n)]:border-r-0" style="border-color:var(--rule)">
+              <dt class="text-[11px] uppercase tracking-[.14em]" style="color:var(--clay)">{f.k}</dt>
+              <dd class="mt-1.5 text-[15px]">{f.v}</dd>
+            </div>
+          ))}
+        </dl>
+        <span class="kicker">{a.posEyebrow}</span>
+        <h2 id="ab-pos" class="statement mt-7 max-w-[20ch]">{a.posStatement}</h2>
+        <div class="mt-10 grid gap-8 md:grid-cols-2 md:gap-14 lg:max-w-[76%]">
+          {a.posBody.map((p) => <p class="lede text-navy/70">{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW WE WORK ================= -->
+    <section class="on-white" aria-labelledby="ab-how">
+      <div class="ab-wrap">
+        <div class="max-w-2xl">
+          <span class="kicker">{a.howEyebrow}</span>
+          <h2 id="ab-how" class="mt-6 text-[clamp(28px,3.6vw,44px)]">{a.howTitle}</h2>
+          <p class="lede mt-5 text-navy/65">{a.howLead}</p>
+        </div>
+
+        <ol class="mt-14">
+          {a.principles.map((p) => (
+            <li class="rule-row grid gap-x-10 gap-y-3 py-9 md:grid-cols-[auto_minmax(0,22ch)_minmax(0,1fr)]">
+              <span class="rule-n">{p.n}</span>
+              <h3 class="text-[clamp(19px,1.7vw,24px)] leading-snug">{p.title}</h3>
+              <p class="leading-relaxed text-navy/65">{p.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= MARKETS ================= -->
+    <section class="on-navy" aria-labelledby="ab-mkt">
+      <div class="ab-wrap">
+        <div class="max-w-3xl">
+          <span class="kicker">{a.mktEyebrow}</span>
+          <h2 id="ab-mkt" class="mt-6 text-[clamp(28px,3.6vw,44px)]">{a.mktTitle}</h2>
+          <p class="lede mt-5 text-white/65">{a.mktLead}</p>
+        </div>
+
+        <ul class="mt-14 grid gap-5 md:grid-cols-3">
+          {a.markets.map((m) => (
+            <li class="panel panel-lift flex flex-col p-8">
+              <span class="font-[Sora] text-[13px] font-semibold tracking-[.2em]" style="color:var(--amber)">{m.code}</span>
+              <h3 class="mt-4 text-[22px]">{m.name}</h3>
+              <p class="mt-1.5 text-[15px]" style="color:var(--teal)">{m.line}</p>
+              <p class="mt-5 text-[15px] leading-relaxed text-white/60">{m.body}</p>
+            </li>
+          ))}
+        </ul>
+
+        <p class="lede mt-12 max-w-[62ch] border-l-2 pl-6 text-white/70" style="border-color:var(--amber)">
+          {a.mktNote}
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= TEAM ================= -->
+    <section aria-labelledby="ab-team">
+      <div class="ab-wrap">
+        <div class="max-w-2xl">
+          <span class="kicker">{a.teamEyebrow}</span>
+          <h2 id="ab-team" class="mt-6 text-[clamp(28px,3.6vw,44px)]">{a.teamTitle}</h2>
+          <p class="lede mt-5 text-navy/65">{a.teamLead}</p>
+        </div>
+
+        <!-- Rows, not cards: the portraits are 400px squares, so they are
+             shown at a size they are actually sharp at rather than blown
+             up into a big frame. -->
+        <ul class="mt-14">
+          {TEAM.map((m) => {
+            const r = roles[m.id];
+            return (
+              <li id={m.id} class="rule-row scroll-mt-28 grid gap-x-10 gap-y-6 py-10 sm:grid-cols-[200px_minmax(0,1fr)]">
+                <div class="shot aspect-square w-[160px] sm:w-[200px]">
+                  <img
+                    src={m.photo.replace('.jpg', '.webp')}
+                    alt={`${m.name}, ${r.role} at Deep Insights Studio`}
+                    width="400" height="400" loading="lazy" decoding="async"
+                    class="!h-full object-cover object-top"
+                  />
+                </div>
+                <div class="max-w-[62ch]">
+                  <h3 class="text-[clamp(22px,2.2vw,30px)]">{m.name}</h3>
+                  <p class="mt-1.5 text-[15px] font-medium" style="color:var(--clay)">{r.role}</p>
+                  <p class="lede mt-4 text-navy/70">{r.bio}</p>
+                  <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+                    {m.knowsAbout.length > 0 && (
+                      <ul class="flex flex-wrap gap-1.5">
+                        {m.knowsAbout.slice(0, 4).map((k) => (
+                          <li class="rounded-full px-2.5 py-1 text-[11px] font-medium text-navy/60"
+                              style="background:var(--sand-deep)">{k}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {m.sameAs.length > 0 && (
+                      <ul class="flex gap-2.5">
+                        {m.sameAs.map((u) => <li><SocialIcon url={u} name={m.name} /></li>)}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CLIENTS ================= -->
+    <section class="on-white" aria-labelledby="ab-clients">
+      <div class="ab-wrap">
+        <div class="max-w-2xl">
+          <span class="kicker">{a.clientsEyebrow}</span>
+          <h2 id="ab-clients" class="mt-6 text-[clamp(28px,3.6vw,44px)]">{a.clientsTitle}</h2>
+          <p class="lede mt-5 text-navy/65">{a.clientsLead}</p>
+        </div>
+        <ul class="mt-12 grid grid-cols-2 border-l border-t sm:grid-cols-3 lg:grid-cols-4"
+            style="border-color:var(--rule)">
+          {PARTNERS.map((p) => (
+            <li class="flex h-28 items-center justify-center border-b border-r p-5"
+                style="border-color:var(--rule)">
+              <img src={p.src} alt={partnerAlt(p, lang)} title={p.name}
+                   width={p.nw} height={p.nh} loading="lazy" decoding="async"
+                   style={`max-width:${p.w ?? 120}px`}
+                   class:list={['w-auto object-contain opacity-75 transition-opacity hover:opacity-100',
+                                p.tall ? 'max-h-20' : 'max-h-14']} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= SELECTED WORK ================= -->
+    <section aria-labelledby="ab-work">
+      <div class="ab-wrap">
+        <span class="kicker">{a.workEyebrow}</span>
+        <a href={casePath(medlinko.slug, lang)}
+           class="panel panel-lift mt-7 grid overflow-hidden lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div class="shot !rounded-none">
+            <img class="!h-full object-cover object-left-top" src={medlinko.cover} width="1600" height="1000" loading="lazy" decoding="async"
+                 alt={lang === 'tr'
+                   ? 'Medlinko ana sayfası — Deep Insights Studio tarafından tasarlanıp geliştirildi'
+                   : 'The Medlinko home page, designed and built by Deep Insights Studio'} />
+          </div>
+          <div class="flex flex-col justify-center p-8 md:p-12">
+            <h2 id="ab-work" class="text-[clamp(26px,3vw,38px)]">{a.workTitle}</h2>
+            <p class="lede mt-4 text-navy/65">{a.workLead}</p>
+            <span class="mt-8 inline-flex items-center gap-2 font-medium" style="color:var(--teal-ink)">
+              {a.workCta}<Icon name="arrow" size={17} />
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= CLOSE ================= -->
+    <section class="on-deep" aria-labelledby="ab-cta">
+      <div class="ab-wrap grid items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-16">
+        <div>
+          <h2 id="ab-cta" class="statement max-w-[18ch]">{a.ctaTitle}</h2>
+          <p class="lede mt-6 max-w-[48ch] text-white/65">{a.ctaLead}</p>
+        </div>
+        <div class="lg:justify-self-end">
+          <a class="act act-fill" href={path('contact', lang)}>{a.ctaButton}<Icon name="arrow" size={17} /></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

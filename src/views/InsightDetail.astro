@@ -1,0 +1,138 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { SITE_URL, TEAM, type Lang } from '../consts';
+import { useT } from '../i18n/ui';
+import { content } from '../i18n/pages';
+import { path } from '../i18n/routes';
+import { parseId, formatDate, isoDate, type Insight } from '../lib/insights';
+import { articleNode } from '../lib/schema';
+
+export interface Props {
+  lang: Lang;
+  entry: Insight;
+  alternates: Partial<Record<Lang, string>>;
+  related: { title: string; href: string; category: string }[];
+}
+const { lang, entry, alternates, related } = Astro.props;
+const t = useT(lang);
+const d = entry.data;
+const slug = parseId(entry.id).slug;
+const pathname = `${path('insights', lang)}/${slug}`;
+const pageUrl = `${SITE_URL}${pathname}`;
+const { Content } = await render(entry);
+
+const author = TEAM.find((m) => m.id === d.author);
+const words = entry.body ? entry.body.split(/\s+/).length : undefined;
+
+const crumbs = [
+  { name: t('nav.home'), url: path('home', lang) },
+  { name: t('nav.insights'), url: path('insights', lang) },
+  { name: d.title, url: pathname },
+];
+
+const article = articleNode({
+  url: pageUrl, title: d.title, description: d.excerpt, lang,
+  datePublished: isoDate(d.date),
+  dateModified: d.updated ? isoDate(d.updated) : isoDate(d.date),
+  authorId: d.author, tags: d.tags, category: d.category, wordCount: words,
+});
+---
+<Base
+  lang={lang}
+  title={d.title}
+  description={d.excerpt}
+  pathname={pathname}
+  alternates={alternates}
+  active="insights"
+  ogType="article"
+  crumbs={crumbs}
+  schema={{
+    pageType: 'ItemPage',
+    datePublished: isoDate(d.date),
+    dateModified: d.updated ? isoDate(d.updated) : isoDate(d.date),
+    extra: [article],
+  }}
+>
+  <Breadcrumb lang={lang} crumbs={crumbs} />
+
+  <article class="bg-cyan-pale pb-20 pt-10 md:pb-28">
+    <div class="wrap max-w-3xl">
+      <header>
+        <div class="mb-5 flex flex-wrap items-center gap-2 text-sm">
+          <span class="rounded-full bg-teal/10 px-3 py-1 font-medium text-teal-ink">{d.category}</span>
+          <span class="text-navy/45">{d.readTime}</span>
+        </div>
+
+        <h1 class="text-3xl font-bold leading-tight text-navy sm:text-4xl lg:text-5xl">{d.title}</h1>
+        <p class="mt-5 text-lg leading-relaxed text-navy/70">{d.excerpt}</p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-navy/10 py-4 text-sm text-navy/60">
+          {author && (
+            <span class="flex items-center gap-2.5">
+              <img src={author.photo} alt="" width="32" height="32" loading="lazy" class="size-8 rounded-full object-cover" />
+              <span>{t('insight.by')} <strong class="font-medium text-navy">{author.name}</strong></span>
+            </span>
+          )}
+          <span>
+            {t('insight.published')}{' '}
+            <time datetime={isoDate(d.date)}>{formatDate(d.date, lang)}</time>
+          </span>
+          {d.updated && (
+            <span>
+              {t('insight.updated')}{' '}
+              <time datetime={isoDate(d.updated)}>{formatDate(d.updated, lang)}</time>
+            </span>
+          )}
+        </div>
+      </header>
+
+      <div class="prose-di mt-10">
+        <Content />
+      </div>
+
+      {d.tags.length > 0 && (
+        <ul class="mt-10 flex flex-wrap gap-2">
+          {d.tags.map((tag) => (
+            <li class="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-navy/60 ring-1 ring-navy/5">#{tag}</li>
+          ))}
+        </ul>
+      )}
+
+      <div class="mt-12">
+        <a href={path('insights', lang)} class="inline-flex items-center gap-2 text-sm font-medium text-teal-ink hover:text-teal">
+          <Icon name="arrow" size={16} class="rotate-180" />{t('cta.backToInsights')}
+        </a>
+      </div>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="bg-white py-16 md:py-20" aria-labelledby="related-title">
+      <div class="wrap max-w-5xl">
+        <h2 id="related-title" class="mb-8 text-2xl font-bold text-navy">{t('insight.related')}</h2>
+        <ul class="grid gap-5 md:grid-cols-3">
+          {related.map((r) => (
+            <li>
+              <a href={r.href} class="flex h-full flex-col rounded-2xl bg-cyan-pale p-6 transition-shadow hover:shadow-md">
+                <span class="text-xs font-medium text-teal-ink">{r.category}</span>
+                <span class="mt-2 font-semibold leading-snug text-navy">{r.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="bg-cyan-pale py-16 md:py-20">
+    <div class="wrap max-w-2xl text-center">
+      <h2 class="text-2xl font-bold text-navy md:text-3xl">{content[lang].home.finalCtaTitle}</h2>
+      <a href={path('contact', lang)} class="btn-primary mt-7">
+        {t('cta.strategyCall')}<Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </section>
+</Base>

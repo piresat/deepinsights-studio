@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import '../styles/case.css';
+import { SITE_URL, type Lang } from '../consts';
+import { useT } from '../i18n/ui';
+import { content } from '../i18n/pages';
+import { path, casePath, alternatesFor } from '../i18n/routes';
+import { CASES, caseCopy } from '../i18n/cases';
+import { itemListNode } from '../lib/schema';
+
+export interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useT(lang);
+const c = content[lang].cases;
+const pathname = path('cases', lang);
+const pageUrl = `${SITE_URL}${pathname}`;
+
+const crumbs = [
+  { name: t('nav.home'), url: path('home', lang) },
+  { name: t('nav.cases'), url: pathname },
+];
+const list = itemListNode(
+  CASES.map((s) => ({ url: casePath(s.slug, lang), name: s.client })),
+  pageUrl, c.meta.title,
+);
+---
+<Base
+  lang={lang}
+  title={c.meta.title}
+  description={c.meta.description}
+  pathname={pathname}
+  alternates={alternatesFor('cases')}
+  active="cases"
+  crumbs={crumbs}
+  schema={{ pageType: 'CollectionPage', extra: [list] }}
+>
+  <div class="case">
+    <Breadcrumb lang={lang} crumbs={crumbs} plain />
+
+    <section class="!pb-10 !pt-8">
+      <div class="case-wrap max-w-3xl">
+        <span class="eyebrow-case">{c.heroEyebrow}</span>
+        <h1 class="mt-5 text-[clamp(40px,6.4vw,72px)]">
+          {c.heroH1Lead} <span style="color:var(--p-accent)">{c.heroH1Accent}</span>
+        </h1>
+        <p class="lead-case mt-6">{c.heroBody}</p>
+      </div>
+    </section>
+
+    <section class="!pt-0">
+      <div class="case-wrap">
+        {CASES.length === 0 ? (
+          <p style="color:var(--p-muted)">{c.empty}</p>
+        ) : (
+          <ul class="grid gap-8">
+            {CASES.map((s) => {
+              const cc = caseCopy(s, lang);
+              return (
+                <li>
+                  <a href={casePath(s.slug, lang)} class="card group grid overflow-hidden lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+                    <div class="frame !rounded-none">
+                      <img src={s.cover} width="1600" height="1000" loading="lazy" decoding="async"
+                           alt={lang === 'tr'
+                             ? `${s.client} web sitesinin ana sayfası`
+                             : `The ${s.client} website home page`} />
+                    </div>
+                    <div class="flex flex-col justify-center p-7 md:p-10">
+                      <span class="eyebrow-case">{cc.eyebrow}</span>
+                      <h2 class="mt-4 text-[clamp(26px,3vw,36px)]">{s.client}</h2>
+                      <p class="lead-case mt-4">{cc.lead}</p>
+                      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm" style="color:var(--p-muted)">
+                        {cc.facts.slice(1).map((f) => <span>{f.value}</span>)}
+                      </div>
+                      <span class="mt-7 inline-flex items-center gap-2 text-[15px] font-medium" style="color:var(--p-accent)">
+                        {c.readCase}<Icon name="arrow" size={16} />
+                      </span>
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </section>
+
+    <section class="on-dark">
+      <div class="case-wrap max-w-2xl text-center mx-auto">
+        <h2 class="text-[clamp(26px,3.2vw,38px)]">{content[lang].home.finalCtaTitle}</h2>
+        <p class="lead-case mx-auto mt-4">{content[lang].home.finalCtaBody}</p>
+        <a class="b b-solid mt-8" href={path('contact', lang)}>
+          {t('cta.strategyCall')}<Icon name="arrow" size={17} />
+        </a>
+      </div>
+    </section>
+  </div>
+</Base>

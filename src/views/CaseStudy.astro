@@ -1,0 +1,518 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import '../styles/case.css';
+import { SITE_URL, TEAM, type Lang } from '../consts';
+import { useT } from '../i18n/ui';
+import { content } from '../i18n/pages';
+import { path, casePath, caseAlternates } from '../i18n/routes';
+import { caseCopy, type CaseStudy } from '../i18n/cases';
+import { caseStudyNodes } from '../lib/schema';
+
+export interface Props { lang: Lang; study: CaseStudy; }
+const { lang, study } = Astro.props;
+const t = useT(lang);
+const c = caseCopy(study, lang);
+const pathname = casePath(study.slug, lang);
+const pageUrl = `${SITE_URL}${pathname}`;
+const about = content[lang].about;
+
+const crumbs = [
+  { name: t('nav.home'), url: path('home', lang) },
+  { name: t('nav.cases'), url: path('cases', lang) },
+  { name: study.client, url: pathname },
+];
+const first = study.treatments[0];
+---
+<Base
+  lang={lang}
+  title={c.meta.title}
+  description={c.meta.description}
+  pathname={pathname}
+  alternates={caseAlternates(study.slug)}
+  active="cases"
+  ogType="article"
+  ogImage={study.cover}
+  crumbs={crumbs}
+  schema={{ pageType: 'ItemPage', primaryImage: study.cover, extra: caseStudyNodes(study, lang, pageUrl) }}
+>
+  <div class="case">
+    <Breadcrumb lang={lang} crumbs={crumbs} plain />
+
+    <!-- ============ HERO: split, text left / the real thing right ============ -->
+    <section class="!pb-12 !pt-10 md:!pb-14">
+      <div class="case-wrap grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
+        <div>
+          <span class="eyebrow-case">{c.eyebrow}</span>
+          <h1 class="mt-5 text-[clamp(40px,6.4vw,72px)]">
+            {c.h1Lead} <span style="color:var(--p-accent)">{c.h1Accent}</span>
+          </h1>
+          <p class="lead-case mt-6">{c.lead}</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a class="b b-solid" href={study.clientUrl} target="_blank" rel="noopener">
+              {c.ctaVisit}<Icon name="arrow" size={17} />
+            </a>
+            <a class="b b-line" href="#scope">{c.ctaScope}</a>
+          </div>
+
+          <!-- one flat fact card; it sits with the words, never over the work -->
+          <div class="card mt-9 inline-flex max-w-[320px] items-start gap-2.5 px-5 py-4">
+            <span class="mt-[7px] size-2 shrink-0 rounded-full" style="background:var(--p-accent)"></span>
+            <p class="text-sm leading-snug">
+              <strong>{c.stats[0].value} {c.stats[0].label.toLowerCase()}</strong><br />
+              <span style="color:var(--p-muted)">{lang === 'tr' ? 'her biri kendi aramasına göre kurgulandı' : 'each built for its own search'}</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- The client's own first screen, whole: this is the work. -->
+        <div class="frame border" style="border-color:var(--p-line)">
+          <img
+            src={study.cover}
+            alt={lang === 'tr'
+              ? 'Medlinko ana sayfası: "Your Journey to Better Starts Here." başlığı ve randevu butonu'
+              : 'The Medlinko home page: the headline "Your Journey to Better Starts Here." and its booking action'}
+            width="1600" height="1000" fetchpriority="high" decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FACTS + NUMBERS ============ -->
+    <section class="!pt-0">
+      <div class="case-wrap">
+        <dl class="grid grid-cols-2 border-l border-t lg:grid-cols-4" style="border-color:var(--p-line)">
+          {c.facts.map((f) => (
+            <div class="border-b border-r px-5 py-4" style="border-color:var(--p-line)">
+              <dt class="text-xs uppercase tracking-[.12em]" style="color:var(--p-accent)">{f.label}</dt>
+              <dd class="mt-1 text-[15px]">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+          {c.stats.map((s) => (
+            <div>
+              <p class="text-[clamp(32px,4vw,44px)] leading-none">{s.value}</p>
+              <p class="mt-2 text-sm" style="color:var(--p-muted)">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE BRIEF ============ -->
+    <section class="on-dark">
+      <div class="case-wrap grid gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
+        <div>
+          <span class="eyebrow-case">{c.briefEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.6vw,42px)]">{c.briefTitle}</h2>
+          {c.briefBody.map((b) => <p class="lead-case mt-5 max-w-none">{b}</p>)}
+        </div>
+        <ul class="space-y-3 self-center">
+          {c.briefPoints.map((pt) => (
+            <li class="card flex items-start gap-3 px-5 py-4">
+              <Icon name="check" size={18} class="mt-0.5 shrink-0" />
+              <span class="text-[15px]">{pt}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SCOPE ============ -->
+    <section id="scope" class="scroll-mt-24">
+      <div class="case-wrap">
+        <div class="max-w-3xl">
+          <span class="eyebrow-case">{c.scopeEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.6vw,42px)]">{c.scopeTitle}</h2>
+          <p class="lead-case mt-5">{c.scopeLead}</p>
+        </div>
+        <ol class="mt-12 grid border-l border-t md:grid-cols-2 lg:grid-cols-3" style="border-color:var(--p-line)">
+          {c.scope.map((s) => (
+            <li class="border-b border-r px-6 py-7" style="border-color:var(--p-line)">
+              <span class="text-[13px] tracking-[.08em]" style="color:var(--p-accent)">{s.n}</span>
+              <h3 class="mt-3 text-lg">{s.title}</h3>
+              <p class="mt-2 text-[15px] leading-relaxed" style="color:var(--p-muted)">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ THE SITE, SEEN ============ -->
+    <section class="!pt-4">
+      <div class="case-wrap grid gap-5 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div class="frame border" style="border-color:var(--p-line)">
+          <img src="/cases/medlinko/site-treatment.webp" width="1400" height="875" loading="lazy" decoding="async"
+               alt={lang === 'tr' ? 'Medlinko rinoplasti tedavi sayfası, masaüstü görünümü' : 'The Medlinko rhinoplasty treatment page on desktop'} />
+        </div>
+        <div class="frame border" style="border-color:var(--p-line)">
+          <img src="/cases/medlinko/site-phone.webp" width="430" height="698" loading="lazy" decoding="async"
+               alt={lang === 'tr' ? 'Aynı tedavi sayfasının telefon görünümü' : 'The same treatment page on a phone'} />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONVERSION MODULES ============ -->
+    <section style="background:var(--p-surface)">
+      <div class="case-wrap">
+        <div class="grid items-end gap-8 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <span class="eyebrow-case">{c.ctaEyebrow}</span>
+            <h2 class="mt-5 text-[clamp(28px,3.6vw,42px)]">{c.ctaTitle}</h2>
+          </div>
+          <p class="lead-case max-w-none">{c.ctaLead}</p>
+        </div>
+
+        <div class="mt-12 flex flex-wrap items-center gap-2" role="group" aria-label={c.switchLabel}>
+          <span class="mr-2 text-sm" style="color:var(--p-muted)">{c.switchLabel}</span>
+          {study.treatments.map((tr, i) => (
+            <button type="button" data-t={tr.name} data-s={tr.slug} aria-pressed={i === 0 ? 'true' : 'false'}
+              class="rounded-full border px-4 py-2 text-sm transition-colors data-[on]:border-transparent"
+              style="border-color:var(--p-line);background:#fff">{tr.name}</button>
+          ))}
+        </div>
+
+        <div class="mt-7 grid items-start gap-7 lg:grid-cols-[400px_minmax(0,1fr)]">
+          <!-- form replica -->
+          <div>
+            <p class="mb-3 text-xs uppercase tracking-[.1em]" style="color:var(--p-muted)">{c.formLabel}</p>
+            <div class="card p-7" aria-hidden="true">
+              <p class="text-[11px] font-semibold uppercase tracking-[.12em]" style="color:var(--p-accent)">Free Consultation</p>
+              <p class="mt-1.5 text-[22px] leading-tight" style="color:#0a3772">Start Your Journey with Medlinko</p>
+              <div class="mt-4 flex items-center gap-3">
+                <img src="/cases/medlinko/coordinator.webp" width="46" height="46" loading="lazy"
+                     class="size-11 rounded-full object-cover" style="border:2px solid var(--p-accent)" alt="" />
+                <div class="text-[13px]">
+                  <b class="block text-[15px]" style="color:#0a3772">İpek Amasyalı</b>
+                  <span style="color:var(--p-muted)">Assigned Coordinator</span>
+                </div>
+              </div>
+              <hr class="my-5" style="border-color:var(--p-line)" />
+              <div class="flex justify-between text-[11px]" style="color:var(--p-muted)">
+                <b class="tracking-[.1em]" style="color:#0a3772">ABOUT YOU</b><span>Step 1 of 4</span>
+              </div>
+              <div class="mt-2 h-1 rounded" style="background:var(--p-line)">
+                <i class="block h-full w-1/4 rounded" style="background:var(--p-accent)"></i>
+              </div>
+              <p class="mt-5 text-[19px]" style="color:#0a3772">What is your age? <span style="color:var(--p-accent)">*</span></p>
+              <div class="mt-3 grid gap-2.5">
+                {['18–24', '25–34', '35–44', '45+'].map((a, i) => (
+                  <span class="flex items-center gap-3 rounded-[10px] border px-4 py-3 text-[15px]"
+                        style={i === 1 ? 'border-color:var(--p-accent);background:#f1fbfb;color:#0a3772' : 'border-color:var(--p-line);color:#0a3772'}>
+                    <span class="size-[17px] rounded-full border-[5px]"
+                          style={i === 1 ? 'border-color:var(--p-accent);background:#fff' : 'border-color:var(--p-line);background:#fff'}></span>{a}
+                  </span>
+                ))}
+              </div>
+              <p class="mt-4 w-full rounded-[10px] py-3.5 text-center font-semibold"
+                 style="background:var(--p-accent);color:#fff">Continue →</p>
+            </div>
+            <div class="mt-4 flex items-start gap-3 rounded-[10px] border border-dashed px-4 py-3.5 text-sm"
+                 style="border-color:var(--p-line);color:var(--p-muted)">
+              <span class="mt-[7px] size-2 shrink-0 rounded-full" style="background:var(--p-accent)"></span>
+              <span>
+                {c.leadTagTreatment} <b class="js-name" style="color:var(--p-ink)">{first.name}</b><br />
+                {c.leadTagSource} <code class="text-[13px]" style="color:var(--p-ink)">/<span class="js-slug">{first.slug}</span>/</code>
+              </span>
+            </div>
+            <p class="mt-4 text-[15px]" style="color:var(--p-muted)">
+              <strong style="color:var(--p-ink)">{c.formNote.strong}</strong>{c.formNote.rest}
+            </p>
+          </div>
+
+          <!-- whatsapp modules -->
+          <div class="grid gap-8">
+            <div>
+              <p class="mb-3 text-xs uppercase tracking-[.1em]" style="color:var(--p-muted)">{c.waLabel}</p>
+              <div class="rounded-[14px] px-7 pb-6 pt-8 text-white" style="background:#0a3772;border-top:4px solid var(--p-accent)" aria-hidden="true">
+                <p class="text-[13px] font-semibold uppercase tracking-[.14em]" style="color:#5fd3cf">Let's talk about your treatment</p>
+                <p class="mt-2.5 text-[24px] leading-tight">Considering <span class="js-name">{first.name}</span>?</p>
+                <p class="mt-2 text-[15px] text-white/75">
+                  Have questions about <span class="js-lower">{first.name.toLowerCase()}</span>? Chat with İpek about your options, pricing and next steps.
+                </p>
+                <div class="mt-5 flex items-center gap-3.5 rounded-xl border border-white/15 bg-white/5 px-4 py-3.5">
+                  <img src="/cases/medlinko/coordinator.webp" width="58" height="58" loading="lazy"
+                       class="size-14 rounded-full object-cover" style="border:2px solid var(--p-accent)" alt="" />
+                  <div><b class="block text-[17px]">İpek Amasyalı</b><span class="text-sm text-white/65">Assigned Coordinator</span></div>
+                </div>
+                <p class="mt-4 flex items-center justify-center gap-2.5 rounded-lg py-3.5 font-semibold" style="background:#e4e1dd;color:#0a3772">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.3A8 8 0 1 1 20 11.5Z"/><path d="M9 9.5c0 2.8 2.2 5 5 5l1.2-1.2-1.8-.9-.8.8a3.4 3.4 0 0 1-2.3-2.3l.8-.8-.9-1.8L9 9.5Z"/></svg>
+                  Let's Talk on WhatsApp
+                </p>
+              </div>
+              <p class="mt-4 text-[15px]" style="color:var(--p-muted)">
+                <strong style="color:var(--p-ink)">{c.waNote.strong}</strong>{c.waNote.rest}
+              </p>
+            </div>
+
+            <div>
+              <p class="mb-3 text-xs uppercase tracking-[.1em]" style="color:var(--p-muted)">{c.cardLabel}</p>
+              <div class="flex max-w-[440px] items-center gap-4 rounded-[14px] px-5 py-4 text-white"
+                   style="background:#0a3772;border-top:4px solid var(--p-accent)" aria-hidden="true">
+                <img src="/cases/medlinko/coordinator.webp" width="60" height="60" loading="lazy"
+                     class="size-[60px] shrink-0 rounded-full object-cover" style="border:2px solid var(--p-accent)" alt="" />
+                <div class="ml-auto min-w-0 text-right">
+                  <p class="text-[11px] font-semibold uppercase tracking-[.12em]" style="color:#5fd3cf">Chat on WhatsApp</p>
+                  <b class="block text-[18px] leading-tight">İpek Amasyalı</b>
+                  <span class="text-sm text-white/65">Assigned Coordinator</span>
+                </div>
+                <span class="grid size-14 shrink-0 place-items-center rounded-full" style="background:#e4e1dd;color:#1f9d55">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.3A8 8 0 1 1 20 11.5Z"/><path d="M9 9.5c0 2.8 2.2 5 5 5l1.2-1.2-1.8-.9-.8.8a3.4 3.4 0 0 1-2.3-2.3l.8-.8-.9-1.8L9 9.5Z"/></svg>
+                </span>
+              </div>
+              <p class="mt-4 text-[15px]" style="color:var(--p-muted)">
+                <strong style="color:var(--p-ink)">{c.cardNote.strong}</strong>{c.cardNote.rest}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INFOGRAPHICS ============ -->
+    <section>
+      <div class="case-wrap">
+        <div class="max-w-3xl">
+          <span class="eyebrow-case">{c.infoEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.6vw,42px)]">{c.infoTitle}</h2>
+          <p class="lead-case mt-5">{c.infoLead}</p>
+        </div>
+        <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {study.infographics.map((g) => {
+            const i = lang === 'tr' ? g.tr : g.en;
+            return (
+              <li class="card card-hover overflow-hidden">
+                <h3 class="px-5 pb-1 pt-5 text-[15px]">{i.label}</h3>
+                <div class="frame !rounded-none bg-white px-3 pb-4">
+                  <img src={i.src} alt={i.alt} loading="lazy" decoding="async" width="1100" height="760"
+                       class="!h-auto w-full object-contain" />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SEO ============ -->
+    <section class="on-dark">
+      <div class="case-wrap">
+        <div class="max-w-3xl">
+          <span class="eyebrow-case">{c.seoEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.6vw,42px)]">{c.seoTitle}</h2>
+          <p class="lead-case mt-5 max-w-none">{c.seoLead}</p>
+        </div>
+
+        <div class="mt-12 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+          <ul class="border-t" style="border-color:#413f3d">
+            {c.seoChecks.map((k) => (
+              <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 border-b py-4" style="border-color:#413f3d">
+                <Icon name="check" size={18} class="mt-0.5" />
+                <div>
+                  <b class="font-medium">{k.title}</b>
+                  <span class="mt-0.5 block text-[15px]" style="color:var(--p-inv-muted)">{k.body}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div class="space-y-4">
+            <div class="rounded-[14px] bg-white p-6" style="color:var(--p-ink)">
+              <p class="mb-3 text-xs uppercase tracking-[.12em]" style="color:var(--p-muted)">{c.serpLabel}</p>
+              <p class="text-sm" style="color:#202124">medlinko.co.uk <span style="color:#5f6368">› rhinoplasty-turkey</span></p>
+              <p class="mt-1 text-[20px] leading-tight" style="color:#1a0dab">Rhinoplasty in Turkey - Medlinko</p>
+              <p class="mt-1 text-sm" style="color:#4d5156">Rhinoplasty in Turkey, commonly known as a nose job, is a surgical procedure designed to reshape the nose while considering your individual facial features…</p>
+            </div>
+            <div class="rounded-[14px] bg-white p-6" style="color:var(--p-ink)">
+              <p class="mb-3 text-xs uppercase tracking-[.12em]" style="color:var(--p-muted)">{c.schemaLabel}</p>
+              <ul class="flex flex-wrap gap-2">
+                {['WebPage', 'WebSite', 'Organization', 'BreadcrumbList', 'ImageObject', 'Open Graph'].map((x) => (
+                  <li class="rounded-full px-3 py-1.5 text-[13px]" style="background:var(--p-surface)">{x}</li>
+                ))}
+              </ul>
+            </div>
+            <pre class="overflow-x-auto rounded-[14px] p-6 text-[13px] leading-[1.7]" style="background:#1d1c1b;color:var(--p-inv-muted)"><code><span style="color:#8a8784"># medlinko.co.uk/llms.txt</span>
+<span style="color:#5fd3cf"># Medlinko: Healthcare Without Borders</span>
+
+&gt; Begin with a face-to-face consultation
+&gt; in the UK, then access personalised
+&gt; treatment in Türkiye…
+
+<span style="color:#5fd3cf">## Pages</span>
+- Hair, Dental &amp; Cosmetic Surgery in Turkey
+- What Our Patients Say
+- Services
+…</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MOTION: the client's own loop ============ -->
+    <section style="background:var(--p-surface)" aria-labelledby="motion-title">
+      <div class="case-wrap grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+        <div>
+          <span class="eyebrow-case">{c.motionEyebrow}</span>
+          <h2 id="motion-title" class="mt-5 text-[clamp(28px,3.6vw,42px)]">{c.motionTitle}</h2>
+          <p class="lead-case mt-5">{c.motionBody}</p>
+          <p class="mt-6 text-[13px] uppercase tracking-[.12em]" style="color:var(--p-muted)">{c.motionCaptionless}</p>
+        </div>
+
+        <!-- Silent background loop, as shipped. It only starts once it is on
+             screen, so a visitor who never scrolls here downloads nothing. -->
+        <figure class="relative m-0">
+          <div class="frame border" style="border-color:var(--p-line)">
+            <video
+              id="hair-loop"
+              class="block h-auto w-full"
+              poster="/cases/medlinko/video/poster-desktop.webp"
+              width="1920" height="1080"
+              muted loop playsinline preload="none"
+              aria-label={c.motionTitle}
+              data-sources={JSON.stringify([
+                { src: '/cases/medlinko/video/hair-bg-mobile.webm',  type: 'video/webm', media: '(max-width: 640px)' },
+                { src: '/cases/medlinko/video/hair-bg-mobile.mp4',   type: 'video/mp4',  media: '(max-width: 640px)' },
+                { src: '/cases/medlinko/video/hair-bg-desktop.webm', type: 'video/webm' },
+                { src: '/cases/medlinko/video/hair-bg-desktop.mp4',  type: 'video/mp4' },
+              ])}
+            ></video>
+          </div>
+          <button
+            type="button" id="hair-loop-toggle"
+            class="b b-line absolute bottom-4 right-4 !px-4 !py-2 !text-sm"
+            style="background:rgba(255,255,255,.92);border-color:var(--p-line)"
+            data-play={c.playLabel} data-pause={c.pauseLabel}
+          >{c.pauseLabel}</button>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section>
+      <div class="case-wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+        <div>
+          <span class="eyebrow-case">{c.resultEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.6vw,42px)]">{c.resultTitle}</h2>
+          {c.resultBody.map((b) => <p class="lead-case mt-5 max-w-none">{b}</p>)}
+        </div>
+        <div class="frame border" style="border-color:var(--p-line)">
+          <img src="/cases/medlinko/site-treatment-2.webp" width="1400" height="875" loading="lazy" decoding="async"
+               alt={lang === 'tr' ? 'Medlinko saç ekimi tedavi sayfası' : 'The Medlinko hair transplant treatment page'} />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section style="background:var(--p-surface)">
+      <div class="case-wrap">
+        <div class="max-w-2xl">
+          <span class="eyebrow-case">{c.teamEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.6vw,42px)]">{c.teamTitle}</h2>
+          <p class="lead-case mt-5">{c.teamLead}</p>
+        </div>
+        <ul class="mt-12 grid gap-6 md:grid-cols-3">
+          {TEAM.map((m) => {
+            const info = about.team[m.id];
+            return (
+              <li class="card flex flex-col items-start p-7">
+                <img src={m.photo} alt={`${m.name}, ${info.role}, DeepInsights.studio`}
+                     width="88" height="88" loading="lazy" decoding="async"
+                     class="size-20 rounded-full object-cover" />
+                <h3 class="mt-5 text-lg">{m.name}</h3>
+                <p class="mt-1 text-sm" style="color:var(--p-accent)">{info.role}</p>
+                <p class="mt-3 text-[15px] leading-relaxed" style="color:var(--p-muted)">{info.bio}</p>
+                {m.sameAs.length > 0 && (
+                  <ul class="mt-5 flex gap-2.5">
+                    {m.sameAs.map((url) => <li><SocialIcon url={url} name={m.name} /></li>)}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CLOSE ============ -->
+    <section class="on-dark">
+      <div class="case-wrap grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,4fr)] lg:gap-16">
+        <div>
+          <span class="eyebrow-case">{c.closeEyebrow}</span>
+          <h2 class="mt-5 text-[clamp(28px,3.6vw,42px)]">{c.closeTitle}</h2>
+          <p class="lead-case mt-5 max-w-none">{c.closeLead}</p>
+        </div>
+        <div class="flex flex-col items-start gap-5">
+          <a class="b b-solid" href={path('contact', lang)}>{c.closeCta}<Icon name="arrow" size={17} /></a>
+          <a href={study.clientUrl} target="_blank" rel="noopener"
+             class="text-[15px] underline underline-offset-4 transition-opacity hover:opacity-70">{c.closeAlt}</a>
+        </div>
+      </div>
+      <p class="case-wrap mt-12 text-[13px]" style="color:var(--p-inv-muted)">{c.credits}</p>
+    </section>
+  </div>
+</Base>
+
+<script is:inline>
+  /* The hair loop: sources are attached and playback starts only when the
+     figure is on screen, so the 1.2 MB file is never fetched otherwise.
+     Reduced motion keeps it on its poster until the viewer asks for it. */
+  (function () {
+    var v = document.getElementById('hair-loop');
+    var btn = document.getElementById('hair-loop-toggle');
+    if (!v || !btn) return;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var attached = false;
+    function attach() {
+      if (attached) return;
+      attached = true;
+      JSON.parse(v.dataset.sources).forEach(function (s) {
+        var el = document.createElement('source');
+        el.src = s.src; el.type = s.type;
+        if (s.media) el.media = s.media;
+        v.appendChild(el);
+      });
+      v.load();
+    }
+    function label() { btn.textContent = v.paused ? btn.dataset.play : btn.dataset.pause; }
+    btn.addEventListener('click', function () {
+      attach();
+      if (v.paused) { v.play().catch(function () {}); } else { v.pause(); }
+      label();
+    });
+    if (calm) { btn.textContent = btn.dataset.play; return; }
+    if (!('IntersectionObserver' in window)) { attach(); return; }
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        attach();
+        v.play().then(label).catch(function () { label(); });
+        obs.disconnect();
+      });
+    }, { rootMargin: '200px' }).observe(v);
+  })();
+
+  /* The treatment switcher. Every label is already in the HTML; this only
+     swaps the words, so the page reads complete with JavaScript off. */
+  (function () {
+    var root = document.querySelector('.case');
+    if (!root) return;
+    var btns = root.querySelectorAll('[data-t]');
+    function set(b) {
+      btns.forEach(function (x) {
+        var on = x === b;
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) { x.setAttribute('data-on', ''); x.style.background = '#262523'; x.style.color = '#eeecea'; }
+        else { x.removeAttribute('data-on'); x.style.background = '#fff'; x.style.color = ''; }
+      });
+      var t = b.dataset.t;
+      root.querySelectorAll('.js-name').forEach(function (e) { e.textContent = t; });
+      root.querySelectorAll('.js-lower').forEach(function (e) { e.textContent = t.toLowerCase(); });
+      root.querySelectorAll('.js-slug').forEach(function (e) { e.textContent = b.dataset.s; });
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { set(b); }); });
+    if (btns[0]) set(btns[0]);
+  })();
+</script>

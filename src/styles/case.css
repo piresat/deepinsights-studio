@@ -1,0 +1,118 @@
+/* ====================================================================
+   Case study page: its own art direction.
+
+   Palette and type came from the taste-skill dealers, not from taste:
+     node assets/layout/deal.mjs --type service --has photo   -> hero: split
+     node scripts/start.mjs deal --page service               -> three-stones
+                                                              -> Schibsted Grotesk
+   One deviation, on purpose: the dealt accent (#5c6b54 sage) is replaced
+   by the studio's own teal. The dealer says to take the palette that
+   suits the client, and this client has a fixed brand accent — but the
+   stone grounds stay, because a case study's colour must come from the
+   work, not from the page.
+   ==================================================================== */
+
+.case {
+  --p-bg: #eeecea;
+  --p-surface: #e4e1dd;
+  --p-ink: #333231;
+  --p-muted: #625f5b;
+  --p-line: #d6d2cd;
+  --p-accent: #00706e;
+  --p-accent-ink: #ffffff;
+  --p-inv-bg: #262523;
+  --p-inv-surface: #32302e;
+  --p-inv-ink: #eeecea;
+  --p-inv-muted: #a8a4a0;
+
+  --case-display: "Schibsted Grotesk", "Sora", system-ui, sans-serif;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--case-display);
+}
+
+/* Schibsted Grotesk, self-hosted: no Google Fonts request, Turkish glyphs included */
+@font-face {
+  font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("/fonts/schibsted-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("/fonts/schibsted-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+.case h1, .case h2, .case h3, .case h4 {
+  font-family: var(--case-display);
+  font-weight: 400;
+  letter-spacing: var(--display-tracking);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.case h1 { letter-spacing: var(--display-tracking-xl); }
+.case strong, .case b { font-weight: 600; }
+
+.case-wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 16px; }
+@media (min-width: 768px)  { .case-wrap { padding-inline: 40px; } }
+@media (min-width: 1280px) { .case-wrap { padding-inline: 80px; } }
+
+/* one section per screen */
+.case section { padding-block: clamp(64px, 9vw, 112px); }
+.case .eyebrow-case {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--p-accent);
+}
+.case .eyebrow-case::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+.case .on-dark .eyebrow-case { color: #5fd3cf; }
+
+.case .lead-case {
+  font-size: clamp(17px, 1.3vw, 20px); line-height: 1.55; color: var(--p-muted);
+  max-width: 42ch; text-wrap: pretty;
+}
+.case .on-dark { background: var(--p-inv-bg); color: var(--p-inv-ink); }
+.case .on-dark .lead-case { color: var(--p-inv-muted); }
+
+/* buttons: one pair, one shape, they step and press */
+.case .b {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 24px; border-radius: 999px; font-size: 16px; font-weight: 500;
+  text-decoration: none; border: 1px solid transparent;
+  transition: transform .15s ease, background-color .2s, border-color .2s, box-shadow .2s;
+}
+.case .b-solid { background: var(--p-accent); color: var(--p-accent-ink); }
+.case .b-solid:hover { background: #00706e; transform: translateY(-2px); box-shadow: 0 8px 20px -10px rgba(0,0,0,.35); }
+.case .b-line { border-color: var(--p-line); color: var(--p-ink); }
+.case .b-line:hover { border-color: var(--p-ink); transform: translateY(-2px); }
+.case .on-dark .b-line { border-color: #4a4846; color: var(--p-inv-ink); }
+.case .on-dark .b-line:hover { border-color: var(--p-inv-ink); }
+.case .b:active { transform: translateY(0); }
+
+/* one card family */
+.case .card {
+  background: #fff; border: 1px solid var(--p-line); border-radius: 14px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.case a.card:hover, .case .card-hover:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgba(0,0,0,.35); }
+.case .on-dark .card { background: var(--p-inv-surface); border-color: #413f3d; }
+
+/* a picture zooms inside its frame, never the frame */
+.case .frame { overflow: hidden; border-radius: 14px; background: var(--p-surface); }
+.case .frame img { display: block; width: 100%; height: auto; transition: transform .45s ease; }
+.case .frame:hover img, .case a:hover .frame img { transform: scale(1.025); }
+
+/* A grid track defaults to min-content, so one long line inside a child
+   (the llms.txt block) widens the whole column and the page scrolls
+   sideways. Every grid child may shrink. */
+.case .grid > *, .case .grid > * > * { min-width: 0; }
+.case pre { max-width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .case *, .case *::before, .case *::after {
+    transition-duration: .01ms !important; animation-duration: .01ms !important;
+  }
+}

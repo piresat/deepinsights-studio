@@ -1,0 +1,64 @@
+---
+/* Decorative only: a pure-SVG/CSS replacement for the old canvas +
+   framer-motion animation. No JS, no layout shift, hidden from AT. */
+export interface Props { label: string; }
+const { label } = Astro.props;
+
+const nodes = [
+  { x: 150, y: 110, r: 7,   hub: true },
+  { x: 60,  y: 58,  r: 3.4 }, { x: 236, y: 54,  r: 3.8 },
+  { x: 36,  y: 150, r: 3.2 }, { x: 262, y: 142, r: 4.4 },
+  { x: 110, y: 196, r: 3.6 }, { x: 206, y: 200, r: 3.2 },
+  { x: 128, y: 36,  r: 2.8 }, { x: 288, y: 96,  r: 2.6 },
+  { x: 18,  y: 100, r: 2.4 }, { x: 170, y: 232, r: 2.6 },
+];
+const hub = nodes[0];
+---
+<div class="relative aspect-[4/3] w-full max-w-[520px]" aria-hidden="true">
+  <svg viewBox="0 0 300 260" class="h-full w-full overflow-visible" role="presentation">
+    <defs>
+      <radialGradient id="hubGlow">
+        <stop offset="0%" stop-color="#00b3b1" stop-opacity=".55" />
+        <stop offset="100%" stop-color="#00b3b1" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <circle cx={hub.x} cy={hub.y} r="78" fill="url(#hubGlow)" />
+
+    {nodes.slice(1).map((n, i) => (
+      <line
+        x1={hub.x} y1={hub.y} x2={n.x} y2={n.y}
+        stroke="#00b3b1" stroke-width="1" stroke-opacity=".3"
+        stroke-dasharray="3 5"
+        style={`animation: dash 3.4s linear ${i * 0.22}s infinite`}
+      />
+    ))}
+
+    {nodes.map((n, i) => (
+      <circle
+        cx={n.x} cy={n.y} r={n.r}
+        fill={n.hub ? '#00b3b1' : '#4fd1cf'}
+        opacity={n.hub ? 1 : 0.85}
+        style={`animation: pulse 3.6s ease-in-out ${i * 0.3}s infinite`}
+      />
+    ))}
+
+    <circle cx={hub.x} cy={hub.y} r="22" fill="none" stroke="#00b3b1" stroke-opacity=".35" stroke-width="1"
+            style="animation: ripple 3.8s ease-out infinite" />
+    <circle cx={hub.x} cy={hub.y} r="22" fill="none" stroke="#00b3b1" stroke-opacity=".25" stroke-width="1"
+            style="animation: ripple 3.8s ease-out 1.9s infinite" />
+  </svg>
+
+  <span class="absolute left-1/2 top-[42%] -translate-x-1/2 translate-y-6 whitespace-nowrap rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-light backdrop-blur-sm">
+    {label}
+  </span>
+</div>
+
+<style>
+  @keyframes dash   { to { stroke-dashoffset: -32; } }
+  @keyframes pulse  { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+  @keyframes ripple { 0% { r: 14; opacity: .6; } 100% { r: 86; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { animation: none !important; }
+  }
+</style>

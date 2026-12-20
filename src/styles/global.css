@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy:        #0b1f3a;
+  --color-navy-deep:   #071b2d;
+  --color-navy-darker: #051421;
+  --color-navy-mid:    #0b2236;
+  /* Brand teal. Fine on the navy grounds (6.4:1) and for large display
+     type, but only 2.6:1 on white — so it never carries small text or a
+     white label on a light page. */
+  --color-teal:        #00b3b1;
+  /* The accessible one: passes 4.5:1 against every light ground we use,
+     both as text and as a fill under white text. Everything small or
+     interactive on a light ground uses this. */
+  --color-teal-ink:    #00706e;
+  --color-teal-deep:   #005c5b;
+  --color-teal-dark:   #00706e;
+  --color-teal-light:  #4fd1cf;
+  --color-cyan-pale:   #e5f7f7;
+
+  --font-heading: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---- Self-hosted fonts (no external requests, no CLS) ---- */
+@font-face {
+  font-family: "Sora"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/sora-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Sora"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/sora-latin-ext-400.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Sora"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/fonts/sora-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Sora"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/fonts/sora-latin-ext-600.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Sora"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/fonts/sora-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Sora"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/fonts/sora-latin-ext-700.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/jakarta-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/jakarta-latin-ext-400.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("/fonts/jakarta-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("/fonts/jakarta-latin-ext-500.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/fonts/jakarta-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/fonts/jakarta-latin-ext-600.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-cyan-pale);
+    color: var(--color-navy);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-teal); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-teal); color: #fff; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-12; }
+  .eyebrow {
+    @apply inline-block rounded-full px-4 py-1.5 text-sm font-medium;
+    background: color-mix(in srgb, var(--color-teal) 12%, transparent);
+    color: var(--color-teal-ink);
+  }
+  .eyebrow-dark {
+    @apply inline-block rounded-full px-4 py-1.5 text-sm font-medium;
+    background: color-mix(in srgb, var(--color-teal) 20%, transparent);
+    color: var(--color-teal-light);
+  }
+  .btn, .btn-primary, .btn-ghost-light, .btn-ghost-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5
+           text-base font-medium transition-all duration-200;
+  }
+  .btn-primary { @apply bg-teal-ink text-white shadow-lg hover:bg-teal-deep hover:shadow-xl; }
+  .btn-ghost-light { @apply border border-white/25 text-white hover:border-white/40 hover:bg-white/10; }
+  .btn-ghost-dark { @apply border border-navy/20 text-navy hover:border-navy/40 hover:bg-navy/5; }
+  .prose-di { @apply max-w-none; }
+  .prose-di h2 { @apply mt-12 mb-4 text-2xl font-bold text-navy md:text-3xl; }
+  .prose-di h3 { @apply mt-8 mb-3 text-xl font-semibold text-navy; }
+  .prose-di p  { @apply mb-5 leading-relaxed text-navy/75; }
+  .prose-di ul { @apply mb-5 list-disc space-y-2 pl-6 text-navy/75; }
+  .prose-di ol { @apply mb-5 list-decimal space-y-2 pl-6 text-navy/75; }
+  .prose-di strong { @apply font-semibold text-navy; }
+  .prose-di a { @apply font-medium text-teal-ink underline underline-offset-2 hover:text-teal-deep; }
+  .prose-di blockquote { @apply my-6 border-l-4 border-teal bg-white/60 py-3 pl-5 pr-4 italic text-navy/80; }
+}
+
+/* ---- Scroll reveal: CSS-only, zero JS, content is in the HTML either way ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+  @supports not (animation-timeline: view()) {
+    .reveal { animation: reveal-in 0.6s ease-out both; }
+  }
+}
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}

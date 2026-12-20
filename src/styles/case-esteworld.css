@@ -180,9 +180,23 @@
 }
 .case-este .llms .h { color: #78cfcf; }
 /* Narrow screens: re-wrapping a file excerpt breaks its shape, so let the
-   block scroll sideways and keep the lines as they are written. */
+   block scroll sideways and keep the lines as they are written. The scroller
+   moves to the <pre> so the shell can hold a fade that stays put. */
 @media (max-width: 640px) {
-  .case-este .llms pre { white-space: pre; overflow-wrap: normal; font-size: 11.5px; }
+  .case-este .llms { overflow: visible; position: relative; }
+  .case-este .llms pre {
+    white-space: pre; overflow-wrap: normal; font-size: 11.5px;
+    overflow-x: auto;
+    /* Reach into the shell's padding so the last line can scroll clear of it. */
+    margin-right: -22px; padding-right: 22px;
+  }
+  /* Says the block runs wider than the screen. Decorative, so it never
+     swallows a touch meant for the scroller underneath. */
+  .case-este .llms::after {
+    content: ''; position: absolute; top: 1px; right: 1px; bottom: 1px; width: 54px;
+    border-radius: 0 13px 13px 0; pointer-events: none;
+    background: linear-gradient(to right, rgba(19, 36, 64, 0), var(--este-navy) 72%);
+  }
 }
 
 /* ---------- palette swatches ---------- */

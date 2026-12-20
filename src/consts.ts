@@ -129,6 +129,10 @@ export interface Partner {
 export const PARTNERS: Partner[] = [
   // Health tourism and clinical clients lead — this is the proof that
   // matters to a doctor deciding whether we understand their field.
+  // Esteworld's own file is a white wordmark for a dark header, repainted
+  // navy here so it reads on a white card. It is only 222px wide, so it is
+  // set below that in CSS pixels and stays sharp on a 2x screen.
+  { name: 'Esteworld USA',  kind: 'aesthetic and health group',                    src: '/partners/esteworld-usa.png', w: 110, nw: 222,  nh: 42   },
   { name: 'Medlinko',       kind: 'health tourism platform',                       src: '/partners/medlinko.svg',      w: 140, nw: 1557, nh: 369  },
   { name: 'Dr. Armagan',    kind: 'hair restoration surgeon',                      src: '/partners/dr-armagan.png',    w: 150, nw: 529,  nh: 92   },
   { name: 'Taygun Oluklu',  kind: 'plastic, reconstructive and aesthetic surgeon', src: '/partners/taygun-oluklu.png', w: 104, nw: 258,  nh: 203, tall: true },

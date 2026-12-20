@@ -19,6 +19,12 @@ DirectorySlash Off
   RewriteEngine On
   RewriteBase /
 
+  # --- Never serve repository metadata -------------------------------
+  # Git deployment leaves a .git directory inside the webroot, and the
+  # <FilesMatch "^\."> block at the foot of this file only matches the
+  # last path segment, so /.git/config would otherwise be served.
+  RewriteRule (^|/)\.git(/|$) - [F,L]
+
   # --- Canonical host: https, no www -------------------------------
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://deepinsights.studio%{REQUEST_URI} [R=301,L]

@@ -1,0 +1,154 @@
+# ---------------------------------------------------------------------
+# deepinsights.studio — Apache configuration
+# Static HTML. No application server, no PHP, no database.
+#
+# Tested against Apache 2.4 before shipping. Three rules here exist
+# because they failed that test first:
+#   * DirectorySlash Off     — /insights is BOTH a page and a directory,
+#                              and mod_dir's 301 to /insights/ looped.
+#   * the /index.html rule   — must come BEFORE the generic .html rule,
+#                              or /index.html redirects to /index (404).
+#   * no <Directory> block   — that directive is server-config only and
+#                              returns 500 from .htaccess.
+# ---------------------------------------------------------------------
+
+Options -Indexes -MultiViews
+DirectorySlash Off
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # --- Never serve repository metadata -------------------------------
+  # Git deployment leaves a .git directory inside the webroot, and the
+  # <FilesMatch "^\."> block at the foot of this file only matches the
+  # last path segment, so /.git/config would otherwise be served.
+  RewriteRule (^|/)\.git(/|$) - [F,L]
+
+  # --- Canonical host: https, no www -------------------------------
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://deepinsights.studio%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # --- /index.html -> / (before the generic .html rule) -------------
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteRule ^(.*/)index\.html$ /$1 [R=301,L]
+
+  # --- Strip .html from the address bar -----------------------------
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]*?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # --- Strip trailing slashes (we build with trailingSlash: never) ---
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteRule ^(.*)/$ /$1 [R=301,L]
+
+  # --- Serve the .html file for the clean URL ------------------------
+  # No !-d test: /insights is a page AND a directory. The filename test
+  # is what decides, and it reads %{REQUEST_FILENAME}, not $1, because a
+  # RewriteCond cannot see the capture of the rule below it.
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+
+  # --- Pages that were deleted on purpose ----------------------------
+  # Client revenue analyses, removed at the client's request. 410 rather
+  # than 404 so crawlers drop them and stop asking.
+  RewriteRule ^mehmet-comert-gelir-analizi(\.html)?$ - [G,L]
+  RewriteRule ^vaelis-clinic-gelir-analizi(\.html)?$ - [G,L]
+
+  # --- Old React SPA artefacts ---------------------------------------
+  RewriteRule ^assets/.*\.(js|css|map)$ - [R=410,L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
+
+# ---------------------------------------------------------------------
+# Compression
+# ---------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE application/xml application/rss+xml
+  AddOutputFilterByType DEFLATE image/svg+xml application/manifest+json
+</IfModule>
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml
+  AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json
+  AddOutputFilterByType BROTLI_COMPRESS application/xml application/rss+xml
+  AddOutputFilterByType BROTLI_COMPRESS image/svg+xml application/manifest+json
+</IfModule>
+
+# ---------------------------------------------------------------------
+# Caching. Fingerprinted assets are immutable; HTML never is.
+# ---------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                              "access plus 1 month"
+  ExpiresByType text/html                     "access plus 0 seconds"
+  ExpiresByType text/plain                    "access plus 1 hour"
+  ExpiresByType application/xml               "access plus 1 hour"
+  ExpiresByType application/rss+xml           "access plus 1 hour"
+  ExpiresByType text/css                      "access plus 1 year"
+  ExpiresByType application/javascript        "access plus 1 year"
+  ExpiresByType font/woff2                    "access plus 1 year"
+  ExpiresByType image/webp                    "access plus 1 year"
+  ExpiresByType image/avif                    "access plus 1 year"
+  ExpiresByType image/png                     "access plus 1 year"
+  ExpiresByType image/jpeg                    "access plus 1 year"
+  ExpiresByType image/svg+xml                 "access plus 1 year"
+  ExpiresByType video/mp4                     "access plus 1 year"
+  ExpiresByType video/webm                    "access plus 1 year"
+  ExpiresByType application/manifest+json     "access plus 1 week"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(woff2|webp|avif|png|jpe?g|svg|mp4|webm|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # --- Security headers ----------------------------------------------
+  # No env=HTTPS condition on HSTS: this host does not set that variable,
+  # so the header was silently never sent.
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+
+  # The site ships no bundled JavaScript. 'unsafe-inline' covers the few
+  # hundred bytes of inline script that drive the nav and the video.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+
+  Header unset X-Powered-By
+  Header unset Server
+</IfModule>
+
+# ---------------------------------------------------------------------
+# MIME types the host does not always know about
+# ---------------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType font/woff2                  .woff2
+  AddType image/webp                  .webp
+  AddType image/avif                  .avif
+  AddType image/svg+xml               .svg
+  AddType application/manifest+json   .webmanifest
+  AddType text/plain                  .txt
+  AddCharset UTF-8                    .txt .html .css .js .xml .svg
+</IfModule>
+
+# ---------------------------------------------------------------------
+# Keep dotfiles out of the webroot's reach
+# ---------------------------------------------------------------------
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<Files ".htaccess">
+  Require all denied
+</Files>

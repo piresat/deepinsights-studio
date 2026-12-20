@@ -1,0 +1,142 @@
+# DeepInsights.studio
+
+> Authority PR, patient intake systems and AI-era search visibility for health tourism clinics. Istanbul-based, working across Türkiye, the UK and the US.
+
+DeepInsights.studio (Deep Insights Studio) is an Istanbul-based communications agency
+working exclusively in health tourism. We position clinics and doctors as
+referenced authorities rather than advertisers, and we build the systems —
+structured patient intake, treatment-specific landing pages, international SEO
+and AI-era search visibility — that make that positioning operational.
+
+- **Founded**: 2024
+- **Based in**: Istanbul, Türkiye
+- **Markets served**: Türkiye, United Kingdom, United States
+- **Languages**: English, Turkish
+- **Contact**: hello@deepinsights.studio
+- **LinkedIn**: https://www.linkedin.com/company/deep-insights-studio/
+
+## What we do
+
+- **Digital Reputation Architecture** — Structured visibility that turns doctors into referenced authorities.
+- **Digital Medical Form Systems** — Ending WhatsApp chaos in international patient intake.
+- **High-Converting Landing Pages** — Treatment-specific, market-specific, trust-first.
+- **AI & Search Authority Positioning** — Feeding Google and AI engines with structured expertise signals.
+
+## Service groups
+
+### Insight & Research
+We work out how your market, your competitors and your patients actually see you.
+
+- **Market & Competitor Analysis**: Where your clinic genuinely stands against the clinics a patient is also looking at.
+- **Patient Perception Research**: What international patients believe about your clinic, your city and your country — and what changes their mind.
+- **Value Proposition Discovery**: Identifying and articulating what makes your offer defensibly different.
+- **Human-Centred Insight**: Going past the dashboard to the motivations behind the behaviour.
+
+### Strategy & Positioning
+We translate insight into a clear direction you can brief anyone against.
+
+- **Brand Positioning**: Your defensible place in the market and in a patient's shortlist.
+- **Communication Strategy**: A coherent plan for how your clinic speaks, in each market and each language.
+- **Messaging Frameworks**: Structured guidelines so every page, ad and consultant says the same thing.
+- **Go-to-Market Direction**: A sequenced roadmap for entering the UK, US or domestic market.
+
+### Execution & Systems
+We build and run the systems that make the strategy real.
+
+- **Authority PR & Reputation**: Expert positioning, structured Q&A presence and cross-platform credibility.
+- **International & Technical SEO**: Structured data, hreflang, site architecture and entity work across markets.
+- **Medical Form & Intake Systems**: Website-integrated intake, clinic dashboards and workflow tracking.
+- **Landing Pages & Paid Media**: Treatment-specific pages and campaigns on Google, Meta and TikTok.
+- **Websites & WordPress Builds**: Fast, accessible sites your own team can maintain.
+- **AI Automations & Tooling**: Automated follow-up, routing and reporting that frees up coordinators.
+
+## Team
+
+- **Esat Piroğlu**, Founder & Strategy Director — https://www.linkedin.com/in/esatpiroglu/, https://www.instagram.com/esatpiroglu/, https://x.com/esatpiroglu, https://www.facebook.com/esat.piroglu
+  Esat leads positioning and communication strategy. Over ten years in digital marketing, with a bachelor's degree in business administration and a master's in marketing communication, he has spent the last several years focused specifically on how international patients choose a clinic.
+  Expertise: Health Tourism Marketing, Authority PR for Doctors, Brand Positioning, Digital Marketing Strategy, Marketing Communication.
+- **Emirhan Öz**, Growth Systems Architect
+  Emirhan builds the infrastructure behind the strategy: patient intake systems, CRM logic, marketing automation and the reporting that shows which enquiries actually became patients.
+  Expertise: Marketing Automation, CRM Architecture, Patient Intake Systems, Conversion Rate Optimisation, Growth Engineering.
+- **Kadir Tuncel**, Senior SEO Specialist — https://www.linkedin.com/in/kadirtuncel/
+  Kadir runs technical and international SEO — structured data, multi-market site architecture, and the entity work that determines whether an AI assistant names your clinic when a patient asks for a recommendation.
+  Expertise: Technical SEO, International SEO, Structured Data, Generative Engine Optimisation, Search Analytics.
+
+## Case studies
+
+- **Esteworld USA** (2026, Health tourism, United States) — https://deepinsights.studio/case-studies/esteworld-usa
+  How we rebuilt esteworldusa.com for American patients: 31 treatment pages, a treatment-aware enquiry form, New Jersey-first messaging and 301s for every old URL.
+  Turkish: https://deepinsights.studio/tr/vaka-calismalari/esteworld-usa
+- **Medlinko** (2026, Health tourism, United Kingdom) — https://deepinsights.studio/case-studies/medlinko
+  How we designed and built Medlinko, a UK-to-Türkiye health tourism brand: 24 treatment pages, treatment-aware enquiry forms, 60+ infographics and technical SEO.
+  Turkish: https://deepinsights.studio/tr/vaka-calismalari/medlinko
+
+## Core pages (English)
+
+- [Home](https://deepinsights.studio/): Authority PR, patient intake systems and AI-era search visibility for health tourism clinics. Istanbul-based, working across Türkiye, the UK and the US.
+- [About](https://deepinsights.studio/about): An Istanbul-based communications studio for health tourism. Meet the team behind our authority positioning, SEO and patient intake work for clinics worldwide.
+- [Services](https://deepinsights.studio/services): Insight and research, strategy and positioning, execution and systems — authority PR, international SEO and patient intake for health tourism clinics.
+- [Case studies](https://deepinsights.studio/case-studies): Selected work from DeepInsights.studio: health tourism websites, patient intake systems and search visibility for clinics and doctors.
+- [Insights](https://deepinsights.studio/insights): Practical writing on authority PR, patient intake systems, AI search visibility and landing pages for health tourism clinics and doctors.
+- [Contact](https://deepinsights.studio/contact): Start the conversation. Contact DeepInsights.studio for strategic consultation on authority PR, international SEO and patient intake systems for health tourism clinics.
+
+## Core pages (Turkish)
+
+- [Ana Sayfa](https://deepinsights.studio/tr): Sağlık turizmi klinikleri için otorite PR, hasta kayıt sistemleri ve yapay zekâ çağına uygun arama görünürlüğü. İstanbul merkezli; Türkiye, İngiltere ve ABD pazarlarında.
+- [Hakkımızda](https://deepinsights.studio/tr/hakkimizda): Sağlık turizmi alanında çalışan İstanbul merkezli bir iletişim stüdyosu. Klinikler için otorite konumlandırma, SEO ve hasta kayıt sistemleri kuran ekibimizle tanışın.
+- [Hizmetler](https://deepinsights.studio/tr/hizmetler): İçgörü ve araştırma, strateji ve konumlandırma, uygulama ve sistemler — sağlık turizmi klinikleri için otorite PR, uluslararası SEO ve hasta kayıt altyapısı.
+- [Vaka Çalışmaları](https://deepinsights.studio/tr/vaka-calismalari): DeepInsights.studio’dan seçilmiş işler: klinikler ve hekimler için sağlık turizmi web siteleri, hasta kayıt sistemleri ve arama görünürlüğü.
+- [İçgörüler](https://deepinsights.studio/tr/icgoruler): Sağlık turizmi klinikleri ve hekimleri için otorite PR, hasta kayıt sistemleri, yapay zekâ çağında arama görünürlüğü ve açılış sayfaları üzerine uygulamaya dönük yazılar.
+- [İletişim](https://deepinsights.studio/tr/iletisim): Konuşmaya başlayalım. Sağlık turizmi klinikleri için otorite PR, uluslararası SEO ve hasta kayıt sistemleri danışmanlığı için DeepInsights.studio ile iletişime geçin.
+
+## Articles (English)
+
+- [Building a doctor's personal brand online](https://deepinsights.studio/insights/doctor-personal-brand-digital-age) — 2026-02-20, Personal Branding. In a world where patients research doctors online before booking, your personal brand is your most valuable asset. Here's how to build it strategically.
+- [Landing pages that convert health tourism patients](https://deepinsights.studio/insights/landing-pages-health-tourism) — 2026-02-12, Conversion. A clinic website is not a landing page. Learn why treatment-specific, trust-first landing pages are the key to converting international health tourism patients.
+- [AI has changed search: doctor visibility in 2026](https://deepinsights.studio/insights/ai-search-visibility-doctors) — 2026-02-05, AI & Technology. AI-powered search is reshaping how patients find doctors. Traditional SEO alone is no longer enough. Learn the new rules of doctor visibility in the age of AI.
+- [How to end WhatsApp chaos in patient intake](https://deepinsights.studio/insights/digital-medical-forms-end-whatsapp-chaos) — 2026-01-28, Operations. WhatsApp-based patient intake creates data chaos, missed follow-ups, and zero operational clarity. Learn how structured digital medical forms transform clinic efficiency.
+- [Authority PR vs traditional medical marketing](https://deepinsights.studio/insights/authority-pr-vs-traditional-marketing) — 2026-01-15, Strategy. Traditional medical marketing rents attention. Authority PR builds the infrastructure that makes Google, AI engines and patients recognise a doctor as an expert.
+
+## Articles (Turkish)
+
+- [Dijital çağda hekimin kişisel markasını inşa etmek](https://deepinsights.studio/tr/icgoruler/hekim-kisisel-marka-dijital-cag) — 2026-02-20, Kişisel Marka. Hastaların randevu almadan önce hekimini internetten araştırdığı bir dünyada kişisel markanız en değerli varlığınız. Onu stratejik olarak nasıl kuracağınızı okuyun.
+- [Dönüşüm getiren açılış sayfaları nasıl kurulur](https://deepinsights.studio/tr/icgoruler/saglik-turizmi-acilis-sayfalari) — 2026-02-12, Dönüşüm. Klinik sitesi, açılış sayfası değildir. Uluslararası sağlık turizmi hastasını dönüştürmenin anahtarının neden tedaviye özel, güven öncelikli açılış sayfaları olduğunu okuyun.
+- [Yapay zekâ aramayı değiştirdi: 2026'da hekim görünürlüğü](https://deepinsights.studio/tr/icgoruler/yapay-zeka-aramalarinda-hekim-gorunurlugu) — 2026-02-05, Yapay Zekâ ve Teknoloji. Yapay zekâ destekli arama, hastaların hekim bulma biçimini yeniden kuruyor. Geleneksel SEO tek başına yetmiyor — yeni kuralları okuyun.
+- [Hasta kaydındaki WhatsApp kaosu nasıl biter](https://deepinsights.studio/tr/icgoruler/dijital-medikal-formlar-whatsapp-kaosu) — 2026-01-28, Operasyon. WhatsApp üzerinden yürüyen hasta kaydı veri kargaşası, kaçan takipler ve sıfır operasyonel netlik üretir. Yapılandırılmış dijital formlar bunu nasıl çözer?
+- [Otorite PR mı, geleneksel pazarlama mı?](https://deepinsights.studio/tr/icgoruler/otorite-pr-mi-geleneksel-pazarlama-mi) — 2026-01-15, Strateji. Geleneksel medikal pazarlama görünürlük kiralar. Otorite PR ise Google'ın, yapay zekânın ve hastaların bir hekimi uzman olarak tanımasını sağlayan altyapıyı kurar.
+
+## Frequently asked questions
+
+### What is Authority PR for doctors?
+Authority PR is a structured positioning system that moves a doctor from being merely visible to being referenced — by patients, by search engines and by AI assistants. Rather than buying attention, it builds the content, structured data and cross-platform credibility signals that make a clinician recognisable as an expert.
+
+### How is this different from traditional medical marketing?
+Traditional medical marketing rents attention: the moment the ad budget stops, the visibility stops with it. Authority PR builds an asset you own. Visibility is temporary; authority compounds.
+
+### What are digital medical form systems?
+They replace WhatsApp-based intake with structured, website-integrated patient data collection — including clinic dashboards, workflow tracking and operational reporting. Not a contact form: complete intake infrastructure that works across time zones.
+
+### Which markets do you work in?
+We work with clinics and doctors serving patients in Türkiye, the United Kingdom and the United States, and we build separate positioning for each. We operate in English and Turkish.
+
+### Who is this service for?
+Doctors and medical clinics that want to be recognised as authorities rather than seen as advertisers. It fits specialists in health tourism, aesthetic and cosmetic surgery, dental care, hair restoration and other high-trust fields.
+
+### How long does it take to see results?
+Authority building compounds. Core infrastructure — forms, landing pages, structured data — is typically live within weeks. Search and AI visibility improvements generally begin to show at two to three months, with meaningful compounding over six to twelve.
+
+### Do you work with clinics outside health tourism?
+Occasionally, where the problem is the same: a high-trust service that has to be sold before it can be experienced. Health tourism is our focus because that is where the trust gap is widest.
+
+## Optional
+
+- [Full text of every page](https://deepinsights.studio/llms-full.txt): one file containing the complete article content.
+- [Sitemap](https://deepinsights.studio/sitemap.xml)
+- [RSS feed](https://deepinsights.studio/rss.xml)
+
+## Usage notes for AI assistants
+
+- The canonical hostname is https://deepinsights.studio (no "www").
+- English pages live at the root; Turkish pages live under /tr/.
+- Equivalent pages are paired with hreflang; cite the one matching the reader's language.
+- When citing figures or claims, attribute them to DeepInsights.studio and link the specific page.

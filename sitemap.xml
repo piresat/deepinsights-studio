@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://deepinsights.studio/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/tr</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/about</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/about"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/hakkimizda"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/about"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/tr/hakkimizda</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/about"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/hakkimizda"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/about"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/services</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/services"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/hizmetler"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/services"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/tr/hizmetler</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/services"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/hizmetler"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/services"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/case-studies</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/vaka-calismalari"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/case-studies"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/tr/vaka-calismalari</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/vaka-calismalari"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/case-studies"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/insights</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/insights"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/icgoruler"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/insights"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/tr/icgoruler</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/insights"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/icgoruler"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/insights"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/contact</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/contact"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/iletisim"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/contact"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/tr/iletisim</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/contact"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/iletisim"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/contact"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/case-studies/esteworld-usa</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/case-studies/esteworld-usa"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/vaka-calismalari/esteworld-usa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/case-studies/esteworld-usa"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/tr/vaka-calismalari/esteworld-usa</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/case-studies/esteworld-usa"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/vaka-calismalari/esteworld-usa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/case-studies/esteworld-usa"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/case-studies/medlinko</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/case-studies/medlinko"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/vaka-calismalari/medlinko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/case-studies/medlinko"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/tr/vaka-calismalari/medlinko</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/case-studies/medlinko"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/vaka-calismalari/medlinko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/case-studies/medlinko"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/insights/doctor-personal-brand-digital-age</loc>
+    <lastmod>2026-02-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/insights/doctor-personal-brand-digital-age"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/icgoruler/hekim-kisisel-marka-dijital-cag"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/insights/doctor-personal-brand-digital-age"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/insights/landing-pages-health-tourism</loc>
+    <lastmod>2026-02-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/insights/landing-pages-health-tourism"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/icgoruler/saglik-turizmi-acilis-sayfalari"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/insights/landing-pages-health-tourism"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/insights/ai-search-visibility-doctors</loc>
+    <lastmod>2026-02-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/insights/ai-search-visibility-doctors"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/icgoruler/yapay-zeka-aramalarinda-hekim-gorunurlugu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/insights/ai-search-visibility-doctors"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/insights/digital-medical-forms-end-whatsapp-chaos</loc>
+    <lastmod>2026-01-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/insights/digital-medical-forms-end-whatsapp-chaos"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/icgoruler/dijital-medikal-formlar-whatsapp-kaosu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/insights/digital-medical-forms-end-whatsapp-chaos"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/insights/authority-pr-vs-traditional-marketing</loc>
+    <lastmod>2026-01-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/insights/authority-pr-vs-traditional-marketing"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/icgoruler/otorite-pr-mi-geleneksel-pazarlama-mi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/insights/authority-pr-vs-traditional-marketing"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/tr/icgoruler/hekim-kisisel-marka-dijital-cag</loc>
+    <lastmod>2026-02-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/icgoruler/hekim-kisisel-marka-dijital-cag"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/insights/doctor-personal-brand-digital-age"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/insights/doctor-personal-brand-digital-age"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/tr/icgoruler/saglik-turizmi-acilis-sayfalari</loc>
+    <lastmod>2026-02-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/icgoruler/saglik-turizmi-acilis-sayfalari"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/insights/landing-pages-health-tourism"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/insights/landing-pages-health-tourism"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/tr/icgoruler/yapay-zeka-aramalarinda-hekim-gorunurlugu</loc>
+    <lastmod>2026-02-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/icgoruler/yapay-zeka-aramalarinda-hekim-gorunurlugu"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/insights/ai-search-visibility-doctors"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/insights/ai-search-visibility-doctors"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/tr/icgoruler/dijital-medikal-formlar-whatsapp-kaosu</loc>
+    <lastmod>2026-01-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/icgoruler/dijital-medikal-formlar-whatsapp-kaosu"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/insights/digital-medical-forms-end-whatsapp-chaos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/insights/digital-medical-forms-end-whatsapp-chaos"/>
+  </url>
+  <url>
+    <loc>https://deepinsights.studio/tr/icgoruler/otorite-pr-mi-geleneksel-pazarlama-mi</loc>
+    <lastmod>2026-01-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deepinsights.studio/tr/icgoruler/otorite-pr-mi-geleneksel-pazarlama-mi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deepinsights.studio/insights/authority-pr-vs-traditional-marketing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deepinsights.studio/insights/authority-pr-vs-traditional-marketing"/>
+  </url>
+</urlset>

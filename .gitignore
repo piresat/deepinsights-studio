@@ -4,3 +4,7 @@ dist/
 .taste-skill/
 .DS_Store
 *.log
+
+# Local export folder: source tarballs and git bundles handed to the user.
+# A bundle of this repo does not belong inside this repo.
+_out/

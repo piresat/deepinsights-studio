@@ -498,7 +498,7 @@ export const esteworld = {
     teamTitle: 'Bu işi kimler yaptı.',
     teamLead: 'Strateji, kurulum ve arama — baştan sona aynı üç kişi.',
 
-    motionEyebrow: 'Motion',
+    motionEyebrow: 'Video',
     motionTitle: 'Reklam açılış sayfası, çalışırken.',
     motionBody:
       'Göğüs estetiği açılış sayfasında sessiz bir gezinti: hero\u2019daki danışma formu, New Jersey\u2013İstanbul yolculuğu ve öncesi\u2013sonrası galerisi. Canlı siteden kaydedildi.',

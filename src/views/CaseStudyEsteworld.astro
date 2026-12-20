@@ -189,7 +189,11 @@ const nextUrl = casePath(medlinko.slug, lang);
         <div class="mt-12 grid items-start gap-6 lg:grid-cols-3">
           <!-- (a) treatment-aware form -->
           <div>
-            <div class="mock">
+            <!-- The mockup reproduces the live U.S. site, so its text is
+                 English even on the Turkish page. Without lang="en" the
+                 uppercase rule would render "Personalized" with a Turkish
+                 dotted I. -->
+            <div class="mock" lang="en">
               <div class="mock-head">
                 <p class="mock-eyebrow">{c.formEyebrow}</p>
                 <p class="mock-title">{c.formTitle}</p>
